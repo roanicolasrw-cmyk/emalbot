@@ -131,7 +131,7 @@ export default function App() {
     if (/inteligencia artificial|\bia\b|nticx|tecnolog|hardware|software|computad|drive|phishing|roa|ciudades inteligentes|smart cities|big data/i.test(norm)) {
       targetSubject = 'nuevas_tecnologias';
       targetArea = 'educativa';
-    } else if (/matematica|ecuacion|porcentaje|fraccion|regla de tres|zaneta|geometria|signos|entero/i.test(norm)) {
+    } else if (/matematica|ecuacion|porcentaje|fraccion|regla de tres|zaneta|geometria|signos|entero|angulo|angulos|vertice|triangulo|grados? sexagesimal|agudo|recto|obtuso|llano|perimetro|area/i.test(norm)) {
       targetSubject = 'matematicas';
       targetArea = 'educativa';
     } else if (/lengua|literatura|acentuaci|aguda|grave|esdrujula|tilde|nota formal|evans/i.test(norm)) {

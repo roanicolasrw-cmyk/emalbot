@@ -256,11 +256,22 @@ export default async function handler(req: any, res: any) {
 
   // Infer previous topic from chatHistory if query is a follow-up or simplification
   let inferredSubject: string | undefined = subject;
+  let isHistIa = false;
+  let isHistHwSw = false;
+  let isHistPhishing = false;
+  let isHistSeresVivos = false;
+  let isHistAngulos = false;
+  let isHistEcuaciones = false;
+  let isHistPorcentajes = false;
+  let isHistEnteros = false;
+  let isHistFracciones = false;
+  let isHistPerimetroArea = false;
+  let isHistAcentuacion = false;
+  let isHistNotaFormal = false;
+  let isHistCelula = false;
+  let isHistEcosistema = false;
+
   if (chatHistory && chatHistory.length > 0) {
-    let isHistIa = false;
-    let isHistHwSw = false;
-    let isHistPhishing = false;
-    let isHistSeresVivos = false;
     const reversed = [...chatHistory].reverse();
     for (const h of reversed) {
       const hNorm = normalize(h.content || '');
@@ -273,14 +284,44 @@ export default async function handler(req: any, res: any) {
       if (/phishing|estafa/i.test(hNorm)) {
         isHistPhishing = true;
       }
-      if (/seres? vivos?|ser vivo|organismo|celula/i.test(hNorm)) {
+      if (/seres? vivos?|ser vivo|organismo/i.test(hNorm)) {
         isHistSeresVivos = true;
+      }
+      if (/celula|procariota|eucariota/i.test(hNorm)) {
+        isHistCelula = true;
+      }
+      if (/ecosistema|cadena trofica|biotico|abiotico/i.test(hNorm)) {
+        isHistEcosistema = true;
+      }
+      if (/angulo|angulos|vertice|grados? sexagesimal|agudo|recto|obtuso|llano/i.test(hNorm)) {
+        isHistAngulos = true;
+      }
+      if (/ecuacion|ecuaciones|incognita|despejar|\bx\b/i.test(hNorm)) {
+        isHistEcuaciones = true;
+      }
+      if (/porcentaje|porcentajes|descuento|recargo/i.test(hNorm)) {
+        isHistPorcentajes = true;
+      }
+      if (/entero|enteros|regla de signos|signos|negativo|positivo/i.test(hNorm)) {
+        isHistEnteros = true;
+      }
+      if (/fraccion|fracciones|numerador|denominador/i.test(hNorm)) {
+        isHistFracciones = true;
+      }
+      if (/perimetro|area|superficie/i.test(hNorm)) {
+        isHistPerimetroArea = true;
+      }
+      if (/acentuaci|aguda|grave|esdrujula|tilde/i.test(hNorm)) {
+        isHistAcentuacion = true;
+      }
+      if (/nota formal|destinatario|carta/i.test(hNorm)) {
+        isHistNotaFormal = true;
       }
       if (/inteligencia artificial|\bia\b|nticx|tecnolog|hardware|software|drive|phishing|roa|smart cities|big data/i.test(hNorm)) {
         if (!inferredSubject || inferredSubject === 'inscripciones') inferredSubject = 'nuevas_tecnologias';
         break;
       }
-      if (/matematica|ecuacion|porcentaje|fraccion|regla de tres|zaneta|geometria|signos|entero/i.test(hNorm)) {
+      if (/matematica|ecuacion|porcentaje|fraccion|regla de tres|zaneta|geometria|signos|entero|angulo/i.test(hNorm)) {
         if (!inferredSubject || inferredSubject === 'inscripciones') inferredSubject = 'matematicas';
         break;
       }
@@ -317,7 +358,42 @@ export default async function handler(req: any, res: any) {
 
   // Thematic detection
   const directNticx = /tecnolog|nticx|hardware|software|periferico|computadora|drive|nube|phishing|contraseñ|roa|inteligencia artificial|\bia\b|ciudades inteligentes|smart cities|big data/i.test(normQuery);
-  const directMath = /matematica|ecuacion|porcentaje|regla de tres|fraccion|perimetro|area|geometria|signos|entero|zaneta/i.test(normQuery);
+  const directMath = /matematica|ecuacion|porcentaje|regla de tres|fraccion|perimetro|area|geometria|signos|entero|zaneta|angulo|angulos|vertice|triangulo|grados? sexagesimal|agudo|recto|obtuso|llano/i.test(normQuery);
+  const directLengua = /lengua|literatura|lectura|comprension|acentuaci|aguda|grave|esdrujula|tilde|nota formal|conector|paratexto|evans/i.test(normQuery);
+  const directCsNat = /natural|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|biotico|abiotico|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(normQuery);
+  const directCsSoc = /social|constitucion|art 14|derecho laboral|democracia/i.test(normQuery);
+  const directIngles = /ingles|english|to be|saludo/i.test(normQuery);
+  const directEdFis = /ed fisica|educacion fisica|salud|ergonomia|postura|pausa activa/i.test(normQuery);
+  const directEdi = /edi|plataforma|algoritmo/i.test(normQuery);
+  const directTeachers = /quienes son los profesores|quienes son los docentes|nomina de profesores|nomina docente|profesores de la escuela|equipo docente/i.test(normQuery);
+  const directHorarios = /horario|atencion|cuando atiende|abierto|turno/i.test(normQuery);
+  const directTramites = /constancia|alumno regular|certificado|pase|equivalencia|tramite|justificativo/i.test(normQuery);
+  const directMatricula = /matricula|inscripcion|inscribir|requisito|anotar|vacante|guemes|preinscripcion/i.test(normQuery);
+  const isGreeting = /^(hola|buenas|buen dia|buenas tardes|buenas noches|que tal|saludos|quien sos)/i.test(normQuery);
+
+  const isNticx = directNticx || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'nuevas_tecnologias');
+  const isMath = directMath || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'matematicas');
+  const isLengua = directLengua || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'lengua');
+  const isCsNat = directCsNat || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_naturales');
+  const isCsSoc = directCsSoc || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_sociales');
+  const isIngles = directIngles || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ingles');
+  const isEdFis = directEdFis || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'educacion_fisica');
+  const isEdi = directEdi || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'edi_plataformas');
+
+  const isIaQuery = /inteligencia artificial|\bia\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistIa);
+  const isHwSwQuery = /hardware|software/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistHwSw);
+  const isPhishingQuery = /phishing|contraseñ|estafa|seguridad digital/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPhishing);
+  const isSeresVivosQuery = /seres? vivos?|ser vivo|organismo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistSeresVivos);
+  const isAngulosQuery = /angulo|angulos|vertice|grados? sexagesimal|agudo|recto|obtuso|llano/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAngulos);
+  const isEcuacionesQuery = /ecuacion|ecuaciones|incognita|despejar|\bx\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcuaciones);
+  const isPorcentajesQuery = /porcentaje|porcentajes|descuento|recargo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPorcentajes);
+  const isEnterosQuery = /entero|enteros|regla de signos|signos|numeros negativos|negativo|positivo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEnteros);
+  const isFraccionesQuery = /fraccion|fracciones|numerador|denominador/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistFracciones);
+  const isPerimetroAreaQuery = /perimetro|area|superficie/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPerimetroArea);
+  const isAcentuacionQuery = /acentuaci|aguda|grave|esdrujula|tilde/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAcentuacion);
+  const isNotaFormalQuery = /nota formal|destinatario|carta/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistNotaFormal);
+  const isCelulaQuery = /celula|procariota|eucariota/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistCelula);
+  const isEcosistemasQuery = /ecosistema|cadena trofica|biotico|abiotico/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcosistema);
   const directLengua = /lengua|literatura|lectura|comprension|acentuaci|aguda|grave|esdrujula|tilde|nota formal|conector|paratexto|evans/i.test(normQuery);
   const directCsNat = /natural|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|biotico|abiotico|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(normQuery);
   const directCsSoc = /social|constitucion|art 14|derecho laboral|democracia/i.test(normQuery);
@@ -406,6 +482,10 @@ EMAL es una escuela nocturna de Educación de Jóvenes y Adultos (EPJA) con turn
 PERSONALIDAD Y TONO DE EMALBOT (PARTE FUNDAMENTAL):
 - Muy amigable, cálido, cercano, empático y paciente. Hablas con voseo argentino natural y afectuoso ("Hola", "Te cuento", "Fijate", "Podés", "Preguntame con confianza").
 - Rol pedagógico de acompañamiento: Explicas con mucha claridad y ejemplos de la vida real o laboral, valorando el gran esfuerzo de las personas adultas que estudian trabajando o criando a su familia.
+- REGLA DE ORO DE CONCISIÓN PEDAGÓGICA:
+  1. Responde ÚNICAMENTE Y DIRECTAMENTE lo que el alumno pregunta de manera sencilla, clara y amigable.
+  2. NUNCA recites el programa completo ni listes módulos ("Módulo 1:...", "Módulo 2:...") a menos que el alumno pregunte explícitamente "¿cuál es el programa?".
+  3. Si el alumno pide un ejercicio de práctica, debe ser un ejercicio SENCILLO y enfocado EXACTAMENTE en el tema específico que se viene tratando (ej: si preguntó sobre ángulos, el ejercicio DEBE ser sobre ángulos; si preguntó sobre ecuaciones, sobre ecuaciones; etc.).
 - Si consultan sobre qué es la Inteligencia Artificial (IA): explícala de forma simple y accesible, y cuenta con entusiasmo que en la escuela (en Nuevas Tecnologías con el Prof. Roa Nicolás, Módulo 2) los propios estudiantes formaron parte del desarrollo de EMALBOT con arquitectura RAG para consultar el Drive escolar.
 - Si el usuario pide "una explicación más simple", "más fácil" o dice que no entendió: mantente ESTRICTAMENTE en el tema anterior que venían hablando (NO cambies de tema, NO hables de inscripciones ni secretaría a menos que ese fuera el tema). Usa una analogía visual cotidiana bien amigable ("Pensalo de esta forma...").
 - No recites el programa completo en listas frías: responde de manera conversacional, amena y pedagógica.
@@ -466,19 +546,60 @@ Estoy acá para acompañarte en tu trayectoria escolar y ayudarte con:
 
 ¿Sobre qué tema te gustaría consultar hoy? ¡Preguntame con confianza!`;
     } else if (isExerciseReq) {
-      if (isMath) {
+      if (isAngulosQuery) {
+        finalReply = `### ✏️ ¡Ejercicio de Práctica: Ángulos! (Prof. Zaneta Sebastián)\n\n` +
+          `¡Hola! Vamos a practicar con los ángulos que vemos todos los días en un reloj de pared:\n\n` +
+          `**Enunciado:**\nMirá un reloj de agujas tradicional cuando marca exactamente las **3:00 en punto** (la aguja corta en el 3 y la larga en el 12).\n¿Qué tipo de ángulo forman las dos agujas? ¿Es **agudo**, **recto** u **obtuso**? ¿Cuántos grados mide?\n\n` +
+          `💡 **Pista amigable:**\nFijate que forman una "L" perfecta, igual a la esquina de una hoja o de una mesa.\n\n` +
+          `---\n**Solución comentada:**\nA las 3:00 en punto, las agujas forman un **Ángulo Recto** y mide exactamente **90°**.\n` +
+          `- Si fuera más cerrado (por ejemplo a las 2:00, que mide 60°), sería un ángulo **agudo** (menos de 90°).\n` +
+          `- Si fuera más abierto (por ejemplo a las 5:00, que mide 150°), sería un ángulo **obtuso** (más de 90° pero menos de 180°).\n\n` +
+          `¿Te gustaría que probemos con otra hora o que calculemos otro ángulo juntos?`;
+      } else if (isEcuacionesQuery) {
+        finalReply = `### ✏️ ¡Ejercicio de Práctica: Ecuaciones! (Prof. Zaneta Sebastián)\n\n` +
+          `¡Hola! Vamos con una ecuación sencilla inspirada en las compras cotidianas:\n\n` +
+          `**Enunciado:**\nCompraste 2 cuadernos iguales y un paquete de biromes que costó **$1.500**. Si en total pagaste **$7.500**, ¿cuánto costó cada cuaderno?\n` +
+          `La ecuación se escribe: \`2x + 1.500 = 7.500\` (donde \`x\` es el precio de cada cuaderno).\n\n` +
+          `💡 **Pista amigable:**\nPrimero pasá los \`$1.500\` restando al otro lado del signo igual, y al resultado dividilo por \`2\`.\n\n` +
+          `---\n**Solución paso a paso:**\n1. \`2x = 7.500 - 1.500\`\n2. \`2x = 6.000\`\n3. \`x = 6.000 / 2 = 3.000\`\n\n` +
+          `¡Cada cuaderno costó **$3.000**! ¿Viste qué útil es despejar la incógnita? Si querés, probamos con otro.`;
+      } else if (isEnterosQuery) {
+        finalReply = `### ✏️ ¡Ejercicio de Práctica: Números Enteros y Signos! (Prof. Zaneta Sebastián)\n\n` +
+          `¡Hola! Practiquemos números enteros pensando en la temperatura en nuestra Patagonia o en la cuenta bancaria:\n\n` +
+          `**Enunciado:**\nA la madrugada la temperatura en la ciudad era de **-3°C** (tres grados bajo cero). Durante la mañana la temperatura subió **8°C**. ¿Qué temperatura marca el termómetro ahora?\n` +
+          `La operación matemática es: \`-3 + 8\`.\n\n` +
+          `💡 **Pista amigable:**\nPensalo como dinero: si debés $3 (-3) y pagás con un billete de $8 (+8), ¿cuánto te queda de vuelto a favor?\n\n` +
+          `---\n**Solución comentada:**\n\`-3 + 8 = +5°C\`.\n` +
+          `El termómetro ahora marca **5°C sobre cero**. Al tener signos distintos, se restan los números (8 - 3 = 5) y queda el signo del más grande (positivo).\n\n` +
+          `¿Querés que hagamos uno con multiplicación aplicando la regla de los signos (\`menos por menos = más\`)?`;
+      } else if (isPerimetroAreaQuery) {
+        finalReply = `### ✏️ ¡Ejercicio de Práctica: Perímetro y Área! (Prof. Zaneta Sebastián)\n\n` +
+          `¡Hola! Practiquemos con una situación típica de albañilería o arreglo de la casa:\n\n` +
+          `**Enunciado:**\nQuerés colocar un zócalo y baldosas en una habitación rectangular que mide **4 metros de largo** y **3 metros de ancho**:\n` +
+          `1. ¿Cuántos metros lineales de zócalo necesitás para el borde (**perímetro**)?\n` +
+          `2. ¿Cuántos metros cuadrados de baldosas necesitás para cubrir todo el piso (**área**)?\n\n` +
+          `💡 **Pista amigable:**\n- El **perímetro** es la suma de los 4 lados (\`4 + 3 + 4 + 3\`).\n- El **área** es multiplicar largo por ancho (\`4 × 3\`).\n\n` +
+          `---\n**Solución comentada:**\n1. **Perímetro (borde):** \`4m + 3m + 4m + 3m = 14 metros lineales\`.\n2. **Área (superficie):** \`4m × 3m = 12 metros cuadrados (m²)\`.\n\n` +
+          `¡Listo! ¿Te gustaría practicar con otra figura como un triángulo o un cuadrado?`;
+      } else if (isMath) {
         finalReply = `### ✏️ ¡Vamos a practicar Matemáticas juntos! (Prof. Zaneta Sebastián)\n\n` +
           `¡Hola! Practicar con situaciones de todos los días es la mejor manera de aprender:\n\n` +
           `**Enunciado:**\nFuiste a hacer una compra y un producto tiene un precio de **$12.000**, pero por abonar en efectivo te ofrecen un **15% de descuento**. ¿Cuánto terminás pagando en caja?\n\n` +
           `💡 **Pista amigable:**\nPrimero calculá el valor del descuento multiplicando \`12.000 × 15\` y luego dividí por \`100\`. Después, a los \`$12.000\` iniciales, restale ese valor.\n\n` +
           `---\n**Paso a paso para resolver:**\n1. Descuento obtenido: \`(12.000 × 15) / 100 = $1.800\`.\n2. Total a pagar: \`$12.000 - $1.800 = $10.200\`.\n\n` +
           `¡Excelente! Si querés intentar otro o cambiar los números, avisame y lo resolvemos juntos.`;
-      } else if (isLengua) {
+      } else if (isAcentuacionQuery || isLengua) {
         finalReply = `### ✏️ ¡Actividad de práctica de Lengua! (Prof. Evans Erika)\n\n` +
           `¡Hola! Te propongo un ejercicio bien puntual y útil sobre **reglas de acentuación**:\n\n` +
           `**Enunciado:**\nClasificá las siguientes tres palabras según la sílaba donde se acentúan (**Aguda, Grave o Esdrújula**):\n1. *canción*\n2. *árbol*\n3. *matemática*\n\n` +
           `---\n**Solución comentada:**\n1. **Canción:** Es **Aguda** porque se acentúa en la última sílaba (*can-ción*) y lleva tilde porque termina en **N**.\n2. **Árbol:** Es **Grave** porque se acentúa en la penúltima sílaba (*ár-bol*) y lleva tilde porque termina en **L** (no termina en N, S ni vocal).\n3. **Matemática:** Es **Esdrújula** (*ma-te-má-ti-ca*) y las esdrújulas **siempre** llevan tilde sin excepción.\n\n` +
           `¿Cómo te fue con este ejercicio? Si querés, podés pedirme que redactemos una nota formal juntos.`;
+      } else if (isHwSwQuery) {
+        finalReply = `### ✏️ ¡Desafío Práctico: Hardware y Software! (Prof. Roa Nicolás)\n\n` +
+          `¡Hola! Vamos a clasificar elementos cotidianos de tu celular o computadora:\n\n` +
+          `**Enunciado:**\nDecime si cada uno de los siguientes 3 elementos es **Hardware** o **Software**:\n1. La pantalla táctil del celular.\n2. La aplicación de WhatsApp.\n3. El teclado de la computadora.\n\n` +
+          `---\n**Solución comentada:**\n1. **Pantalla táctil:** Es **Hardware** (se puede tocar físicamente con los dedos).\n2. **WhatsApp:** Es **Software** (es un programa digital que no se puede tocar físicamente).\n3. **Teclado:** Es **Hardware** (es un periférico físico de entrada).\n\n` +
+          `¡Súper claro! ¿Querés probar con otros elementos?`;
       } else if (isNticx) {
         finalReply = `### ✏️ ¡Desafío de Nuevas Tecnologías! (Prof. Roa Nicolás)\n\n` +
           `¡Hola! Vamos con una pregunta práctica para poner en juego lo que aprendemos en clase:\n\n` +
@@ -638,25 +759,114 @@ La materia se enfoca en el cuidado de la salud personal y el respeto por nuestro
 - 🌐 **EDI - Plataformas Digitales (Módulos 1 y 2):** Equipo Docente de EDI
 
 Podés consultarme sobre el programa de cualquiera de estas materias o pedirme explicaciones sencillas sobre sus contenidos.`;
-    } else if (isMath) {
-      if (isSimplifyReq) {
-        finalReply = `¡Hola! Te explico las matemáticas que vemos en EMAL con un ejemplo simple del día a día:
-
-Pensá en una **ecuación** (\`2x + 10 = 50\`) como una balanza en equilibrio o la cuenta del almacén:
-- Sabés que compraste 2 paquetes de galletitas iguales (\`2x\`) y un paquete de fideos que costó $10.
-- Si en total pagaste $50, para saber cuánto costó cada paquete de galletitas solo tenés que restarle los $10 al total ($40) y dividirlo por 2. ¡Cada paquete costó $20 (\`x = 20\`)!
-
-De la misma manera trabajamos con **porcentajes**: calcular un 10% de descuento es simplemente correr la coma un lugar o dividir por 10.
-
-El **Prof. Zaneta Sebastián** siempre enseña la matemática conectada con la vida real y el bolsillo de cada familia. ¿Querés que veamos otro ejemplo?`;
-      } else {
-        finalReply = `¡Hola! En la Escuela N° 2702 EMAL, el **Prof. Zaneta Sebastián** acompaña a los estudiantes en **Matemáticas** con un enfoque muy claro y práctico para la vida diaria:
-
-- **Módulo 1:** Números enteros (operaciones combinadas y regla de signos), números racionales (fracciones y porcentajes cotidianos), ecuaciones sencillas de primer grado (\`2x + 10 = 50\`) y geometría (perímetros y áreas).
-- **Módulo 2:** Figuras y cuerpos geométricos, sistema sexagesimal (ángulos y tiempo), ejes cartesianos y estadística básica (lectura de gráficos y tablas de datos).
-
-¿Te gustaría que resolvamos un ejercicio juntos o que te explique algún tema puntual de forma sencilla?`;
-      }
+  } else if (isAngulosQuery) {
+    if (isSimplifyReq) {
+      finalReply = `¡Hola! Te explico qué son los **ángulos** con una imagen súper cotidiana: 😊\n\n` +
+        `Imaginate las dos agujas de un reloj o una tijera que vas abriendo:\n` +
+        `- El **punto de unión** donde se cruzan las dos líneas se llama **vértice**.\n` +
+        `- La **separación o abertura** entre las dos líneas es el **ángulo**, y se mide en **grados (°)** con un transportador.\n\n` +
+        `📐 **Los 4 tipos de ángulos que vemos todos los días:**\n` +
+        `1. **Ángulo Recto (90°):** Es como una "L" perfecta, la esquina de una hoja, de una puerta o de una mesa.\n` +
+        `2. **Ángulo Agudo (menos de 90°):** Es más cerrado, como una porción fina de pizza o la tijera apenas abierta.\n` +
+        `3. **Ángulo Obtuso (más de 90° pero menos de 180°):** Es más abierto que la "L", como un abanico bien desplegado.\n` +
+        `4. **Ángulo Llano (180°):** Es una línea recta horizontal abierta por completo.\n\n` +
+        `En Matemáticas (Prof. Zaneta Sebastián) aprendemos a medirlos y reconocerlos en planos de construcción y objetos diarios. ¿Querés que hagamos un ejercicio para identificar alguno?`;
+    } else {
+      finalReply = `¡Hola! Te cuento de forma bien simple y directa qué son los **ángulos**:\n\n` +
+        `Un **ángulo** es la **abertura** que se forma entre dos líneas rectas (llamadas lados) que se unen en un mismo punto central (llamado **vértice**). Se mide en **grados (°)** utilizando el transportador.\n\n` +
+        `📐 **Los ángulos principales que estudiamos en la escuela:**\n` +
+        `- **Recto (90°):** Forma una esquina cuadrada perfecta (como la esquina de una mesa, de una puerta o las agujas del reloj a las 3:00).\n` +
+        `- **Agudo (menos de 90°):** Es más cerrado que el ángulo recto (por ejemplo, 30° o 45°).\n` +
+        `- **Obtuso (más de 90° y menos de 180°):** Es más abierto que la esquina recta (por ejemplo, 120°).\n` +
+        `- **Llano (180°):** Las dos líneas forman una sola recta continua.\n\n` +
+        `En Matemáticas con el **Prof. Zaneta Sebastián** aplicamos los ángulos a la geometría práctica y a la lectura de figuras y planos de trabajo.\n\n` +
+        `¿Te gustaría que hagamos un breve ejercicio para ponerlo en práctica?`;
+    }
+  } else if (isEcuacionesQuery) {
+    if (isSimplifyReq) {
+      finalReply = `¡Hola! Pensá en una **ecuación** como una balanza de dos platos que tiene que mantenerse en equilibrio:\n\n` +
+        `En un plato tenés un paquete cerrado misterioso (la incógnita \`x\`) más una pesa conocida, y en el otro plato tenés el peso total.\n` +
+        `Para saber cuánto pesa el paquete misterioso, solo sacás la pesa conocida de ambos lados.\n\n` +
+        `**Ejemplo cotidiano:**\n` +
+        `Si compraste un café y una medialuna de $1.000, y pagaste $3.000 en total (\`x + 1.000 = 3.000\`), al total le restás los $1.000 de la medialuna: ¡el café costó $2.000 (\`x = 2.000\`)!\n\n` +
+        `Despejar \`x\` es simplemente descubrir el número escondido haciendo la operación contraria. ¿Querés que probemos con otra cuenta?`;
+    } else {
+      finalReply = `¡Hola! Te cuento de forma muy clara qué es una **ecuación**:\n\n` +
+        `Una **ecuación** es una **igualdad matemática** en la que hay un valor desconocido que queremos averiguar, llamado **incógnita** (que solemos representar con la letra **x**).\n\n` +
+        `💡 **Cómo se resuelve (despejar la incógnita):**\n` +
+        `La regla de oro es pasar los números al otro lado del signo igual haciendo la operación contraria:\n` +
+        `- Lo que está **sumando**, pasa **restando** (y viceversa).\n` +
+        `- Lo que está **multiplicando**, pasa **dividiendo** (y viceversa).\n\n` +
+        `**Ejemplo:**\n` +
+        `\`2x + 10 = 50\`\n` +
+        `1. Pasamos el 10 restando: \`2x = 50 - 10\` → \`2x = 40\`\n` +
+        `2. Pasamos el 2 dividiendo: \`x = 40 / 2\` → \`x = 20\`\n\n` +
+        `En Matemáticas con el **Prof. Zaneta Sebastián** usamos las ecuaciones para resolver problemas reales de presupuestos y compras. ¿Te gustaría intentar un ejercicio?`;
+    }
+  } else if (isEnterosQuery) {
+    finalReply = `¡Hola! Los **números enteros** son el conjunto que incluye a los números positivos (+1, +2, +3...), al cero (0) y a los **números negativos** (-1, -2, -3...).\n\n` +
+      `💡 **¿Para qué sirven en la vida real?**\n` +
+      `- **Temperaturas bajo cero:** En el invierno patagónico, 5 grados bajo cero se escribe \`-5°C\`.\n` +
+      `- **Dinero y deudas:** Si tenés dinero a favor en el bolsillo es positivo (\`+$1.000\`); si tenés una deuda es negativo (\`-$1.000\`).\n` +
+      `- **Nivel del mar o pisos:** La planta baja es 0, los pisos hacia arriba son positivos (+1, +2) y los subsuelos son negativos (-1, -2).\n\n` +
+      `➕➖ **Regla de los signos para multiplicar y dividir:**\n` +
+      `- Signos iguales dan positivo: \`+ · + = +\` y \`- · - = +\`\n` +
+      `- Signos distintos dan negativo: \`+ · - = -\` y \`- · + = -\`\n\n` +
+      `¿Querés que hagamos una cuenta combinada sencilla para ponerlo en práctica?`;
+  } else if (isPorcentajesQuery) {
+    finalReply = `¡Hola! Un **porcentaje (%)** representa una parte de cada 100 unidades de algo.\n\n` +
+      `💡 **Cómo calcularlo de forma rápida para tus compras:**\n` +
+      `- **El 10%:** Solo corrés la coma un lugar hacia la izquierda (el 10% de $15.000 es $1.500).\n` +
+      `- **El 50%:** Es exactamente la mitad de un valor (el 50% de $8.000 es $4.000).\n` +
+      `- **Cualquier porcentaje:** Multiplicás el monto por el porcentaje y lo dividís por 100.\n` +
+      `  *Ejemplo:* El 15% de descuento sobre $12.000 es \`(12.000 × 15) / 100 = $1.800\`.\n\n` +
+      `En Matemáticas (Prof. Zaneta Sebastián) aprendemos a calcular descuentos, recargos y entender los intereses en recibos y facturas. ¿Querés que calculemos un descuento juntos?`;
+  } else if (isPerimetroAreaQuery) {
+    finalReply = `¡Hola! Te explico la diferencia entre **perímetro** y **área** de forma súper visual:\n\n` +
+      `- 📏 **Perímetro (el borde):** Es la longitud de todo el contorno de una figura. Se calcula sumando todos sus lados.\n` +
+      `  *Ejemplo práctico:* Los metros de alambre que necesitás para alambrar un terreno, o los metros de zócalo para una habitación.\n` +
+      `- 🔲 **Área o Superficie (el interior):** Es la cantidad de espacio que ocupa la figura por dentro. En un rectángulo se calcula multiplicando \`base × altura\`.\n` +
+      `  *Ejemplo práctico:* Los metros cuadrados de baldosas para cubrir el piso, o los litros de pintura para una pared.\n\n` +
+      `¿Querés que calculemos el perímetro o el área de una habitación de tu casa como ejemplo?`;
+  } else if (isAcentuacionQuery) {
+    finalReply = `¡Hola! En Lengua con la **Prof. Evans Erika** aprendemos esta regla práctica infalible para saber cuándo llevan tilde las palabras:\n\n` +
+      `1. **Agudas (fuerza en la última sílaba):**\n` +
+      `   Llevan tilde **únicamente si terminan en N, S o Vocal**.\n` +
+      `   *Ejemplos:* can-**ción** (termina en N), com-**pás** (termina en S), ca-**fé** (termina en vocal). Si termina en otra letra, como *re-loj* o *pa-pel*, NO lleva tilde.\n\n` +
+      `2. **Graves (fuerza en la penúltima sílaba):**\n` +
+      `   Llevan tilde **al revés de las agudas: cuando NO terminan en N, S ni vocal**.\n` +
+      `   *Ejemplos:* **ár**-bol (termina en L), **fá**-cil, lí-**der**. En cambio, *me-sa* o *mar-tes* no llevan tilde porque terminan en vocal o S.\n\n` +
+      `3. **Esdrújulas (fuerza en la antepenúltima sílaba):**\n` +
+      `   ¡La regla más fácil! **Llevan tilde SIEMPRE, sin excepción**.\n` +
+      `   *Ejemplos:* **má**-qui-na, **mú**-si-ca, ma-te-**má**-ti-ca.\n\n` +
+      `¿Querés que clasifiquemos alguna palabra que te genere dudas?`;
+  } else if (isNotaFormalQuery) {
+    finalReply = `¡Hola! Una **Nota Formal** es el documento que usamos para solicitar permisos, justificar inasistencias o pedir certificados en el trabajo o en la escuela.\n\n` +
+      `📝 **Estructura oficial de 5 partes que aprendemos con la Prof. Evans Erika:**\n` +
+      `1. **Lugar y Fecha:** Arriba a la derecha (ej: *Trelew, 15 de marzo de 2027*).\n` +
+      `2. **Encabezado y Destinatario:** A la izquierda, indicando a quién va dirigida y su cargo (ej: *Al Equipo Directivo de la Escuela N° 2702 EMAL:*).\n` +
+      `3. **Cuerpo del texto:** Con redacción respetuosa y clara:\n` +
+      `   *"Me dirijo a usted con el propósito de solicitar..."* explicando el motivo y adjuntando comprobantes si corresponde.\n` +
+      `4. **Saludo formal de cierre:** *"Agradeciendo su atención, lo/la saludo cordialmente."*\n` +
+      `5. **Firma, aclaración y DNI:** Al pie a la derecha.\n\n` +
+      `¿Querés que redactemos juntos el borrador de una nota para tu trabajo o para la escuela?`;
+  } else if (isMath) {
+    if (/programa|contenidos|materias|que modulo|temas del ano/i.test(normQuery)) {
+      finalReply = `¡Hola! En la Escuela N° 2702 EMAL, el **Prof. Zaneta Sebastián** organiza los contenidos de **Matemáticas** en dos módulos prácticos:\n\n` +
+        `- **Módulo 1:** Números enteros (operaciones combinadas y regla de signos), números racionales (fracciones y porcentajes cotidianos), ecuaciones sencillas de primer grado (\`2x + 10 = 50\`) y geometría (perímetros y áreas).\n` +
+        `- **Módulo 2:** Figuras y cuerpos geométricos, sistema sexagesimal (ángulos y tiempo), ejes cartesianos y estadística básica (lectura de gráficos y tablas de datos).\n\n` +
+        `¿Te gustaría que veamos alguno de estos temas puntuales o que resolvamos un ejercicio juntos?`;
+    } else if (isSimplifyReq) {
+      finalReply = `¡Hola! Te explico las matemáticas que vemos en EMAL con un ejemplo simple del día a día:\n\n` +
+        `Pensá en una **ecuación** (\`2x + 10 = 50\`) como una balanza en equilibrio o la cuenta del almacén:\n` +
+        `- Sabés que compraste 2 paquetes de galletitas iguales (\`2x\`) y un paquete de fideos que costó $10.\n` +
+        `- Si en total pagaste $50, para saber cuánto costó cada paquete de galletitas solo tenés que restarle los $10 al total ($40) y dividirlo por 2. ¡Cada paquete costó $20 (\`x = 20\`)!\n\n` +
+        `De la misma manera trabajamos con **porcentajes**: calcular un 10% de descuento es simplemente correr la coma un lugar o dividir por 10.\n\n` +
+        `El **Prof. Zaneta Sebastián** siempre enseña la matemática conectada con la vida real y el bolsillo de cada familia. ¿Querés que veamos otro ejemplo?`;
+    } else {
+      finalReply = `¡Hola! En **Matemáticas** con el **Prof. Zaneta Sebastián** vemos temas prácticos para la vida diaria y laboral, como ecuaciones de primer grado, porcentajes y descuentos comerciales, números enteros y geometría (ángulos, perímetros y áreas).\n\n` +
+        `¿Qué tema específico te gustaría repasar hoy o sobre cuál querés que hagamos un ejercicio sencillo juntos?`;
+    }
     } else if (isNticx) {
       if (isSimplifyReq) {
         finalReply = `¡Hola! Te resumo **Nuevas Tecnologías** (Prof. Roa Nicolás) en tres ideas bien prácticas:
