@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Bot, BookOpen, Building2, HardDrive, Presentation, Cpu } from 'lucide-react';
 
 interface HeaderProps {
-  activeTab: 'chat' | 'drive' | 'stand' | 'lab';
-  setActiveTab: (tab: 'chat' | 'drive' | 'stand' | 'lab') => void;
+  activeTab: 'chat' | 'institucional' | 'educativa' | 'drive' | 'stand' | 'lab';
+  setActiveTab: (tab: 'chat' | 'institucional' | 'educativa' | 'drive' | 'stand' | 'lab') => void;
   activeArea: 'institucional' | 'educativa';
   setActiveArea: (area: 'institucional' | 'educativa') => void;
   driveConnected: boolean;
@@ -13,7 +13,6 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
-  activeArea,
   setActiveArea,
   driveFileCount
 }) => {
@@ -56,16 +55,26 @@ export const Header: React.FC<HeaderProps> = ({
           <nav className="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800 overflow-x-auto max-w-full">
             <button
               type="button"
+              onClick={() => setActiveTab('chat')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+                activeTab === 'chat'
+                  ? 'bg-sky-600 text-white shadow-md shadow-sky-600/30 ring-1 ring-sky-400'
+                  : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+              }`}
+            >
+              <Bot className="w-4 h-4 text-sky-300" />
+              <span>Asistente Chat</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => {
-                setActiveTab('chat');
+                setActiveTab('institucional');
                 setActiveArea('institucional');
-                setTimeout(() => {
-                  document.getElementById('seccion-institucional')?.scrollIntoView({ behavior: 'smooth' });
-                }, 50);
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                activeTab === 'chat' && activeArea === 'institucional'
-                  ? 'bg-sky-600 text-white'
+                activeTab === 'institucional'
+                  ? 'bg-sky-600 text-white font-bold'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
               }`}
             >
@@ -76,15 +85,12 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => {
-                setActiveTab('chat');
+                setActiveTab('educativa');
                 setActiveArea('educativa');
-                setTimeout(() => {
-                  document.getElementById('seccion-educativa')?.scrollIntoView({ behavior: 'smooth' });
-                }, 50);
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                activeTab === 'chat' && activeArea === 'educativa'
-                  ? 'bg-emerald-600 text-white'
+                activeTab === 'educativa'
+                  ? 'bg-emerald-600 text-white font-bold'
                   : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
               }`}
             >

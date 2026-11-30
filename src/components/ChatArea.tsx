@@ -142,13 +142,10 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
       {/* Top Context Sub-Header */}
       <div className="bg-slate-950/80 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs">
         <div className="flex items-center space-x-2">
-          <span className="text-slate-400 font-medium">Ir a Sección:</span>
+          <span className="text-slate-400 font-medium">Área Activa:</span>
           <button
             type="button"
-            onClick={() => {
-              setActiveArea('institucional');
-              document.getElementById('seccion-institucional')?.scrollIntoView({ behavior: 'smooth' });
-            }}
+            onClick={() => setActiveArea('institucional')}
             className={`px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition-all ${
               activeArea === 'institucional'
                 ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
@@ -159,10 +156,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => {
-              setActiveArea('educativa');
-              document.getElementById('seccion-educativa')?.scrollIntoView({ behavior: 'smooth' });
-            }}
+            onClick={() => setActiveArea('educativa')}
             className={`px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition-all ${
               activeArea === 'educativa'
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'

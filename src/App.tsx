@@ -79,7 +79,7 @@ const DEFAULT_DRIVE_FILES: DriveFileItem[] = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'chat' | 'drive' | 'stand' | 'lab'>('chat');
+  const [activeTab, setActiveTab] = useState<'chat' | 'institucional' | 'educativa' | 'drive' | 'stand' | 'lab'>('chat');
   const [activeArea, setActiveArea] = useState<AreaType>('institucional');
   const [activeSubject, setActiveSubject] = useState<SubjectType>('inscripciones');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -377,6 +377,22 @@ export default function App() {
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {activeTab === 'chat' && (
+          <div className="w-full">
+            {/* Asistente Virtual EMALBOT (Inicio Principal Exclusivo) */}
+            <ChatArea
+              messages={messages}
+              onSendMessage={handleSendMessage}
+              isLoading={isLoading}
+              activeArea={activeArea}
+              setActiveArea={setActiveArea}
+              activeSubject={activeSubject}
+              setActiveSubject={setActiveSubject}
+              suggestedFollowUps={suggestedFollowUps}
+            />
+          </div>
+        )}
+
+        {activeTab === 'institucional' && (
           <div className="space-y-6">
             {/* Priority Home Banner: MATRÍCULA 2027 INSCRIPCIONES */}
             <section
@@ -414,48 +430,32 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => {
+                    setActiveTab('chat');
                     setActiveArea('institucional');
                     setActiveSubject('inscripciones');
-                    handleSendMessage('¿Cuáles son los requisitos y dónde presento la documentación para Matrícula 2027?');
+                    handleSendMessage('¿Cuáles son los requisitos y dónde presento la documentación para Matrícula 2027?', false, false, 'inscripciones', 'institucional');
                   }}
                   className="px-4 py-3 rounded-xl bg-sky-950/90 hover:bg-sky-900 border border-sky-400/40 text-sky-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
-                  <span>Consultar Requisitos</span>
+                  <span>Consultar en Chat</span>
                 </button>
               </div>
             </section>
 
-            {/* Asistente Virtual EMALBOT (Chat principal en la parte superior) */}
-            <ChatArea
-              messages={messages}
-              onSendMessage={handleSendMessage}
-              isLoading={isLoading}
-              activeArea={activeArea}
-              setActiveArea={setActiveArea}
+            <InstitutionalSection
+              onSelectPrompt={handleSelectPromptFromCards}
               activeSubject={activeSubject}
               setActiveSubject={setActiveSubject}
-              suggestedFollowUps={suggestedFollowUps}
             />
-
-            {/* Secciones Informativas Juntas: Institucional (Secretaría) y Educativa (Materias) */}
-            <div className="space-y-6 pt-2">
-              <div id="seccion-institucional" className="scroll-mt-20">
-                <InstitutionalSection
-                  onSelectPrompt={handleSelectPromptFromCards}
-                  activeSubject={activeSubject}
-                  setActiveSubject={setActiveSubject}
-                />
-              </div>
-
-              <div id="seccion-educativa" className="scroll-mt-20">
-                <EducationalSection
-                  onSelectPrompt={handleSelectPromptFromCards}
-                  activeSubject={activeSubject}
-                  setActiveSubject={setActiveSubject}
-                />
-              </div>
-            </div>
           </div>
+        )}
+
+        {activeTab === 'educativa' && (
+          <EducationalSection
+            onSelectPrompt={handleSelectPromptFromCards}
+            activeSubject={activeSubject}
+            setActiveSubject={setActiveSubject}
+          />
         )}
 
         {activeTab === 'drive' && (
