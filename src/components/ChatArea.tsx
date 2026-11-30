@@ -147,7 +147,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-105px)] min-h-[500px] max-h-[820px] bg-slate-900/90 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-md">
+    <div className="flex-1 flex flex-col h-full bg-slate-900/90 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-md">
       {/* Top Context Sub-Header */}
       <div className="bg-slate-950/80 px-4 py-2 border-b border-slate-800 flex items-center justify-between text-xs">
         <div className="flex items-center space-x-2">

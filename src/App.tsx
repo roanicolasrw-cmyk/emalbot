@@ -363,7 +363,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+    <div className={`bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-sky-500 selection:text-white ${activeTab === 'chat' ? 'h-screen overflow-hidden' : 'min-h-screen'}`}>
       {/* Top Main Navigation Header */}
       <Header
         activeTab={activeTab}
@@ -375,9 +375,9 @@ export default function App() {
       />
 
       {/* Main Content Body */}
-      <main className={`flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 ${activeTab === 'chat' ? 'py-2.5 sm:py-3' : 'py-6'}`}>
+      <main className={`flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 ${activeTab === 'chat' ? 'py-2 sm:py-3 flex flex-col overflow-hidden h-[calc(100vh-65px)]' : 'py-6'}`}>
         {activeTab === 'chat' && (
-          <div className="w-full h-full">
+          <div className="w-full flex-1 flex flex-col overflow-hidden h-full">
             {/* Asistente Virtual EMALBOT (Inicio Principal Exclusivo) */}
             <ChatArea
               messages={messages}
