@@ -60,56 +60,61 @@ export const StandDemoSection: React.FC<StandDemoSectionProps> = ({
   const [demoResponse, setDemoResponse] = useState<LiveDemoResponse | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const applyPreset = (
+  const applyPreset = async (
     preset: 'roa' | 'zaneta' | 'evans' | 'mundaca' | 'secretaria'
   ) => {
     setFormSavedNotice(null);
-    if (preset === 'roa') {
-      setFormAuthor('Prof. Roa Nicolás');
-      setFormCategory('Nuevas Tecnologías');
-      setFormModule('Módulo 1 y 2');
-      setFormTitle('Docente_Nuevas_Tecnologias_Roa_Nicolas.gdoc');
-      setFormContent(
-        'El profesor de Nuevas Tecnologías (Módulos 1 y 2) es el Prof. Roa Nicolás. Contenidos: Hardware y Software, Google Drive institucional, seguridad digital (Phishing), Inteligencia Artificial (desarrollada con participación activa de los estudiantes en proyectos como EMALBOT), Ciudades Inteligentes (Smart Cities) y Big Data.'
-      );
-      setDemoQuery('¿Quién es el profesor de Nuevas Tecnologías?');
-    } else if (preset === 'zaneta') {
-      setFormAuthor('Prof. Zaneta Sebastián');
-      setFormCategory('Matemáticas');
-      setFormModule('Módulo 1 y 2');
-      setFormTitle('Matematicas_1y2_Zaneta_Sebastian.gdoc');
-      setFormContent(
-        'El profesor de Matemáticas es el Prof. Zaneta Sebastián. Contenidos de 1° y 2° año de secundaria: números enteros y regla de signos, fracciones y porcentajes de descuento, regla de tres simple, ecuaciones de primer grado (2x + 10 = 50) y cálculo de perímetro y área.'
-      );
-      setDemoQuery('¿Quién es el profesor de Matemáticas y qué temas se ven en 1° y 2° año?');
+    let author = 'Prof. Roa Nicolás';
+    let category = 'Nuevas Tecnologías';
+    let moduleLvl = 'Módulo 1 y 2';
+    let title = 'Docente_Nuevas_Tecnologias_Roa_Nicolas.gdoc';
+    let content = 'El profesor de Nuevas Tecnologías (Módulos 1 y 2) es el Prof. Roa Nicolás. Contenidos: Hardware y Software, Google Drive institucional, seguridad digital (Phishing), Inteligencia Artificial (desarrollada con participación activa de los estudiantes en proyectos como EMALBOT), Ciudades Inteligentes (Smart Cities) y Big Data.';
+    let query = '¿Quién es el profesor de Nuevas Tecnologías?';
+
+    if (preset === 'zaneta') {
+      author = 'Prof. Zaneta Sebastián';
+      category = 'Matemáticas';
+      moduleLvl = 'Módulo 1 y 2';
+      title = 'Matematicas_1y2_Zaneta_Sebastian.gdoc';
+      content = 'El profesor de Matemáticas es el Prof. Zaneta Sebastián. Contenidos de 1° y 2° año de secundaria: números enteros y regla de signos, fracciones y porcentajes de descuento, regla de tres simple, ecuaciones de primer grado (2x + 10 = 50) y cálculo de perímetro y área.';
+      query = '¿Quién es el profesor de Matemáticas y qué temas se ven en 1° y 2° año?';
     } else if (preset === 'evans') {
-      setFormAuthor('Prof. Evans Erika');
-      setFormCategory('Lengua');
-      setFormModule('Módulo 1 y 2');
-      setFormTitle('Lengua_1y2_Evans_Erika.gdoc');
-      setFormContent(
-        'La profesora de Lengua es la Prof. Evans Erika. Contenidos de 1° y 2° año de secundaria: comprensión lectora (ideas principales y resumen), tipos de texto (expositivo, argumentativo y nota formal), conectores de cohesión y reglas de acentuación (agudas, graves y esdrújulas).'
-      );
-      setDemoQuery('¿Quién es la profesora de Lengua y qué temas incluye el programa?');
+      author = 'Prof. Evans Erika';
+      category = 'Lengua';
+      moduleLvl = 'Módulo 1 y 2';
+      title = 'Lengua_1y2_Evans_Erika.gdoc';
+      content = 'La profesora de Lengua es la Prof. Evans Erika. Contenidos de 1° y 2° año de secundaria: comprensión lectora (ideas principales y resumen), tipos de texto (expositivo, argumentativo y nota formal), conectores de cohesión y reglas de acentuación (agudas, graves y esdrújulas).';
+      query = '¿Quién es la profesora de Lengua y qué temas incluye el programa?';
     } else if (preset === 'mundaca') {
-      setFormAuthor('Prof. Mundaca Yamila');
-      setFormCategory('Cs. Naturales');
-      setFormModule('Módulo 1 y 2');
-      setFormTitle('CsNaturales_1y2_Mundaca_Yamila.gdoc');
-      setFormContent(
-        'La profesora de Cs. Naturales es la Prof. Mundaca Yamila. Contenidos de 1° y 2° año de secundaria: la célula (procariota, eucariota animal y vegetal), niveles de organización biológica, ecosistemas (factores bióticos y abióticos), estados de la materia y prevención de la salud.'
-      );
-      setDemoQuery('¿Quién es la profesora de Cs. Naturales y qué temas vemos?');
-    } else {
-      setFormAuthor('Secretaría EMAL');
-      setFormCategory('Área Institucional');
-      setFormModule('General');
-      setFormTitle('Matricula_2027_Inscripciones_Secretaria.gdoc');
-      setFormContent(
-        'MATRÍCULA 2027 - INSCRIPCIONES ABIERTAS: 1) Completar preinscripción online en https://docs.google.com/forms/d/e/1FAIpQLScIxCNeBE2veAN4dWndcrJONM8sUaOh7UMfgRuNc7j6NOUsgw/viewform?usp=sf_link. 2) Luego llevar la documentación de manera presencial (fotocopia de DNI, certificado de estudios primarios o pase, partida de nacimiento y 2 fotos 4x4) en Güemes 710, de 19:15 a 22:00 hs.'
-      );
-      setDemoQuery('¿Dónde entrego la documentación para Matrícula 2027 y cuál es el enlace de preinscripción?');
+      author = 'Prof. Mundaca Yamila';
+      category = 'Cs. Naturales';
+      moduleLvl = 'Módulo 1 y 2';
+      title = 'CsNaturales_1y2_Mundaca_Yamila.gdoc';
+      content = 'La profesora de Cs. Naturales es la Prof. Mundaca Yamila. Contenidos de 1° y 2° año de secundaria: la célula (procariota, eucariota animal y vegetal), niveles de organización biológica, ecosistemas (factores bióticos y abióticos), estados de la materia y prevención de la salud.';
+      query = '¿Quién es la profesora de Cs. Naturales y qué temas vemos?';
+    } else if (preset === 'secretaria') {
+      author = 'Secretaría EMAL';
+      category = 'Área Institucional';
+      moduleLvl = 'General';
+      title = 'Matricula_2027_Inscripciones_Secretaria.gdoc';
+      content = 'MATRÍCULA 2027 - INSCRIPCIONES ABIERTAS: 1) Completar preinscripción online en https://docs.google.com/forms/d/e/1FAIpQLScIxCNeBE2veAN4dWndcrJONM8sUaOh7UMfgRuNc7j6NOUsgw/viewform?usp=sf_link. 2) Luego llevar la documentación de manera presencial (fotocopia de DNI, certificado de estudios primarios o pase, partida de nacimiento y 2 fotos 4x4) en Güemes 710, de 19:15 a 22:00 hs.';
+      query = '¿Dónde entrego la documentación para Matrícula 2027 y cuál es el enlace de preinscripción?';
     }
+
+    setFormAuthor(author);
+    setFormCategory(category);
+    setFormModule(moduleLvl);
+    setFormTitle(title);
+    setFormContent(content);
+    setDemoQuery(query);
+
+    // Auto-save doc and run live RAG query for instant interactive demonstration
+    setIsSubmittingForm(true);
+    await onAddCustomDoc(title, category, content, author, moduleLvl, 'google_form');
+    setIsSubmittingForm(false);
+    setFormSavedNotice(`Guardado en Google Drive (${category}) e indexado en el motor RAG.`);
+
+    handleRunLiveRag(undefined, query, category);
   };
 
   const handleFormSubmit = async (e: React.FormEvent) => {
@@ -131,17 +136,18 @@ export const StandDemoSection: React.FC<StandDemoSectionProps> = ({
     );
   };
 
-  const handleRunLiveRag = async (e?: React.FormEvent, customQ?: string) => {
+  const handleRunLiveRag = async (e?: React.FormEvent, customQ?: string, customCat?: string) => {
     if (e) e.preventDefault();
     const q = (customQ ?? demoQuery).trim();
     if (!q || isQuerying) return;
 
+    const targetCat = customCat || formCategory;
     let catSubject: any = 'nuevas_tecnologias';
-    if (formCategory === 'Área Institucional') catSubject = 'inscripciones';
-    else if (formCategory === 'Matemáticas') catSubject = 'matematicas';
-    else if (formCategory === 'Lengua') catSubject = 'lengua';
-    else if (formCategory === 'Cs. Naturales') catSubject = 'ciencias_naturales';
-    else if (formCategory === 'Nuevas Tecnologías') catSubject = 'nuevas_tecnologias';
+    if (targetCat === 'Área Institucional') catSubject = 'inscripciones';
+    else if (targetCat === 'Matemáticas') catSubject = 'matematicas';
+    else if (targetCat === 'Lengua') catSubject = 'lengua';
+    else if (targetCat === 'Cs. Naturales') catSubject = 'ciencias_naturales';
+    else if (targetCat === 'Nuevas Tecnologías') catSubject = 'nuevas_tecnologias';
 
     setIsQuerying(true);
     try {
@@ -150,7 +156,7 @@ export const StandDemoSection: React.FC<StandDemoSectionProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: q,
-          area: formCategory === 'Área Institucional' ? 'institucional' : 'educativa',
+          area: targetCat === 'Área Institucional' ? 'institucional' : 'educativa',
           subject: catSubject,
           chatHistory: []
         })
@@ -225,10 +231,14 @@ export const StandDemoSection: React.FC<StandDemoSectionProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 self-start lg:self-auto">
-          <div className="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-sky-600 text-white whitespace-nowrap">
+          <button
+            type="button"
+            onClick={() => applyPreset('roa')}
+            className="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white whitespace-nowrap transition-colors"
+          >
             <Play className="w-3.5 h-3.5" />
-            <span>Demostración en Vivo</span>
-          </div>
+            <span>Ejecutar Demostración en Vivo</span>
+          </button>
         </div>
       </div>
 

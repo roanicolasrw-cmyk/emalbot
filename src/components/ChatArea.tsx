@@ -110,6 +110,15 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (!inputText.trim() || isLoading) return;
+      onSendMessage(inputText.trim());
+      setInputText('');
+    }
+  };
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!inputText.trim() || isLoading) return;
@@ -138,7 +147,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-[680px] bg-slate-900/90 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-md">
+    <div className="flex flex-col h-[720px] bg-slate-900/90 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-md">
       {/* Top Context Sub-Header */}
       <div className="bg-slate-950/80 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs">
         <div className="flex items-center space-x-2">
@@ -546,41 +555,49 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
       )}
 
       {/* Input Form Bar */}
-      <div className="p-3 bg-slate-950 border-t border-slate-800">
-        <form onSubmit={handleFormSubmit} className="flex items-center space-x-2">
-          <button
-            type="button"
-            onClick={handleVoiceInput}
-            className={`p-2.5 rounded-xl border transition-all ${
-              isListening
-                ? 'bg-rose-500/20 text-rose-400 border-rose-500/50 animate-pulse'
-                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800'
-            }`}
-            title="Escribir por voz"
-          >
-            {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-          </button>
+      <div className="p-3.5 sm:p-4 bg-slate-950 border-t border-slate-800 shadow-2xl">
+        <form onSubmit={handleFormSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div className="relative flex-1">
+            <textarea
+              rows={2}
+              value={inputText}
+              onChange={(e) => setInputText(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={
+                activeArea === 'institucional'
+                  ? 'Escribí tu consulta sobre Matrícula 2027, trámites o secretaría (19:15 a 22:15 hs)...'
+                  : 'Escribí tu duda sobre Matemáticas, Lengua, Nuevas Tecnologías, Cs. Naturales...'
+              }
+              className="w-full bg-slate-900 border-2 border-slate-800 hover:border-slate-700 focus:border-sky-500 rounded-2xl p-3 sm:p-3.5 text-sm sm:text-base text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 transition-all resize-none leading-relaxed shadow-inner"
+            />
+            <span className="absolute bottom-2 right-3 text-[10px] text-slate-500 font-medium pointer-events-none hidden md:inline">
+              Enter para enviar · Shift+Enter para nueva línea
+            </span>
+          </div>
 
-          <input
-            type="text"
-            value={inputText}
-            onChange={(e) => setInputText(e.target.value)}
-            placeholder={
-              activeArea === 'institucional'
-                ? 'Escribí tu consulta de Matrícula 2027, trámites o secretaría (19:15 a 22:15 hs)...'
-                : 'Escribí tu duda sobre Matemáticas, Lengua, Nuevas Tecnologías, Cs. Naturales...'
-            }
-            className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500/30"
-          />
+          <div className="flex items-center gap-2 justify-end shrink-0">
+            <button
+              type="button"
+              onClick={handleVoiceInput}
+              className={`p-3.5 rounded-2xl border-2 transition-all flex items-center justify-center ${
+                isListening
+                  ? 'bg-rose-500/20 text-rose-400 border-rose-500/50 animate-pulse ring-2 ring-rose-500/30'
+                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 hover:border-slate-700'
+              }`}
+              title="Dictar por voz"
+            >
+              {isListening ? <MicOff className="w-5 h-5 text-rose-400" /> : <Mic className="w-5 h-5" />}
+            </button>
 
-          <button
-            type="submit"
-            disabled={!inputText.trim() || isLoading}
-            className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs flex items-center space-x-1.5 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            <span>Enviar</span>
-            <Send className="w-3.5 h-3.5" />
-          </button>
+            <button
+              type="submit"
+              disabled={!inputText.trim() || isLoading}
+              className="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center space-x-2 transition-all shadow-lg shadow-sky-600/30 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
+            >
+              <span>Enviar</span>
+              <Send className="w-4 h-4" />
+            </button>
+          </div>
         </form>
       </div>
     </div>
