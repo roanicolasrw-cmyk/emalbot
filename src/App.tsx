@@ -424,20 +424,24 @@ export default function App() {
               suggestedFollowUps={suggestedFollowUps}
             />
 
-            {/* Secciones Informativas y Tarjetas de Materias / Secretaría */}
-            {activeArea === 'institucional' ? (
-              <InstitutionalSection
-                onSelectPrompt={handleSelectPromptFromCards}
-                activeSubject={activeSubject}
-                setActiveSubject={setActiveSubject}
-              />
-            ) : (
-              <EducationalSection
-                onSelectPrompt={handleSelectPromptFromCards}
-                activeSubject={activeSubject}
-                setActiveSubject={setActiveSubject}
-              />
-            )}
+            {/* Secciones Informativas Juntas: Institucional (Secretaría) y Educativa (Materias) */}
+            <div className="space-y-6 pt-2">
+              <div id="seccion-institucional" className="scroll-mt-20">
+                <InstitutionalSection
+                  onSelectPrompt={handleSelectPromptFromCards}
+                  activeSubject={activeSubject}
+                  setActiveSubject={setActiveSubject}
+                />
+              </div>
+
+              <div id="seccion-educativa" className="scroll-mt-20">
+                <EducationalSection
+                  onSelectPrompt={handleSelectPromptFromCards}
+                  activeSubject={activeSubject}
+                  setActiveSubject={setActiveSubject}
+                />
+              </div>
+            </div>
           </div>
         )}
 

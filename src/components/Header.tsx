@@ -59,6 +59,9 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => {
                 setActiveTab('chat');
                 setActiveArea('institucional');
+                setTimeout(() => {
+                  document.getElementById('seccion-institucional')?.scrollIntoView({ behavior: 'smooth' });
+                }, 50);
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'chat' && activeArea === 'institucional'
@@ -75,6 +78,9 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => {
                 setActiveTab('chat');
                 setActiveArea('educativa');
+                setTimeout(() => {
+                  document.getElementById('seccion-educativa')?.scrollIntoView({ behavior: 'smooth' });
+                }, 50);
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'chat' && activeArea === 'educativa'

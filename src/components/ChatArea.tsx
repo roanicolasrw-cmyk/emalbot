@@ -142,10 +142,13 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
       {/* Top Context Sub-Header */}
       <div className="bg-slate-950/80 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs">
         <div className="flex items-center space-x-2">
-          <span className="text-slate-400 font-medium">Área Activa:</span>
+          <span className="text-slate-400 font-medium">Ir a Sección:</span>
           <button
             type="button"
-            onClick={() => setActiveArea('institucional')}
+            onClick={() => {
+              setActiveArea('institucional');
+              document.getElementById('seccion-institucional')?.scrollIntoView({ behavior: 'smooth' });
+            }}
             className={`px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition-all ${
               activeArea === 'institucional'
                 ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
@@ -156,7 +159,10 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => setActiveArea('educativa')}
+            onClick={() => {
+              setActiveArea('educativa');
+              document.getElementById('seccion-educativa')?.scrollIntoView({ behavior: 'smooth' });
+            }}
             className={`px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition-all ${
               activeArea === 'educativa'
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
@@ -168,15 +174,15 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
         </div>
 
         <div className="text-slate-400 text-[11px] font-medium hidden sm:flex items-center gap-1.5">
-          <span>Tema: {formatSubjectName(activeSubject)}</span>
+          <span>Tema Activo: {formatSubjectName(activeSubject)}</span>
         </div>
       </div>
 
       {/* Messages Thread Container */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.length === 0 && (
-          <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400">
-            <div className="w-20 h-20 rounded-2xl bg-white p-1.5 flex items-center justify-center mb-4 shadow-xl ring-2 ring-sky-500/30 overflow-hidden">
+          <div className="h-full flex flex-col items-center justify-center text-center p-4 sm:p-6 text-slate-400 overflow-y-auto">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 flex items-center justify-center mb-3 shadow-xl ring-2 ring-sky-500/30 overflow-hidden shrink-0">
               {!logoError ? (
                 <img
                   src="/assets/aistudio/Logo_educativo_azul_EMALBOT_b5d3d995.png"
@@ -189,55 +195,119 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                 <Bot className="w-10 h-10 text-sky-600" />
               )}
             </div>
-            <h3 className="text-lg font-bold text-white mb-1">
-              ¡Hola! Soy EMALBOT
+            <h3 className="text-base sm:text-lg font-bold text-white mb-1">
+              ¡Hola! Soy EMALBOT, tu Asistente Virtual
             </h3>
-            <p className="text-xs max-w-md text-slate-400 mb-6 leading-relaxed">
-              Tu asistente de la <strong className="text-sky-300">Escuela N° 2702 EMAL</strong>. Consultá sobre <strong>Matrícula 2027</strong> (Secretaría 19:15 a 22:15 hs) o repasá contenidos de Matemáticas, Lengua, Nuevas Tecnologías y Cs. Naturales.
+            <p className="text-xs max-w-lg text-slate-400 mb-5 leading-relaxed">
+              Escuela N° 2702 EMAL. Seleccioná si querés consultar trámites de Secretaría o estudiar un tema especial de materias:
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left w-full max-w-lg">
-              <button
-                type="button"
-                onClick={() => onSendMessage('¿Cuáles son los requisitos para Matrícula 2027?')}
-                className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/50 hover:bg-slate-900 transition-all text-xs text-sky-200 flex items-center justify-between"
-              >
-                <span>Requisitos Matrícula 2027</span>
-                <CornerDownLeft className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              </button>
+            <div className="w-full max-w-2xl space-y-4 text-left">
+              {/* Bloque 1: Consultas de Secretaría e Institucional */}
+              <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-sky-500/40 shadow-md">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <Building2 className="w-4 h-4 text-sky-400" />
+                  <span className="text-xs font-bold text-sky-300 uppercase tracking-wider">
+                    🏛️ Consultas de Secretaría e Institucional
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveArea('institucional');
+                      onSendMessage('¿Cuáles son los requisitos y el formulario de preinscripción para Matrícula 2027?');
+                    }}
+                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/50 transition-all text-xs text-sky-100 flex items-center justify-between group"
+                  >
+                    <span>📋 Requisitos y Preinscripción Matrícula 2027</span>
+                    <CornerDownLeft className="w-3.5 h-3.5 text-sky-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
 
-              <button
-                type="button"
-                onClick={() => onSendMessage('¿Quién es el profesor de Nuevas Tecnologías?')}
-                className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/50 hover:bg-slate-900 transition-all text-xs text-sky-200 flex items-center justify-between"
-              >
-                <span>Profesor de Nuevas Tecnologías</span>
-                <CornerDownLeft className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveArea('institucional');
+                      onSendMessage('¿En qué horario atiende la Secretaría y Preceptoría de la Escuela N° 2702 EMAL?');
+                    }}
+                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/50 transition-all text-xs text-sky-100 flex items-center justify-between group"
+                  >
+                    <span>⏰ Horarios de Secretaría (19:15 a 22:15 hs)</span>
+                    <CornerDownLeft className="w-3.5 h-3.5 text-sky-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveArea('educativa');
-                  onSendMessage('Explicar números enteros, ecuaciones y porcentajes de Matemáticas 1° y 2° año');
-                }}
-                className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-emerald-500/50 hover:bg-slate-900 transition-all text-xs text-emerald-200 flex items-center justify-between"
-              >
-                <span>Matemáticas 1° y 2° año</span>
-                <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveArea('institucional');
+                      onSendMessage('¿Cómo solicito una constancia de alumno regular o pase laboral?');
+                    }}
+                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/50 transition-all text-xs text-sky-100 flex items-center justify-between group sm:col-span-2"
+                  >
+                    <span>📄 Trámites, Certificados y Constancias de Alumno Regular</span>
+                    <CornerDownLeft className="w-3.5 h-3.5 text-sky-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
+                </div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveArea('educativa');
-                  onSendMessage('¿Qué temas vemos en Cs. Naturales (la célula y ecosistemas) y en Lengua (comprensión lectora y acentuación)?');
-                }}
-                className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/50 hover:bg-slate-900 transition-all text-xs text-indigo-200 flex items-center justify-between"
-              >
-                <span>Cs. Naturales y Lengua</span>
-                <CornerDownLeft className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-              </button>
+              {/* Bloque 2: Materias y Temas Especiales */}
+              <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-emerald-500/40 shadow-md">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <BookOpen className="w-4 h-4 text-emerald-400" />
+                  <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider">
+                    📚 Materias y Temas Especiales (Educativas)
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveArea('educativa');
+                      onSendMessage('Diferencia entre Hardware y Software, uso de Google Drive y Phishing (Prof. Roa Nicolás)');
+                    }}
+                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 transition-all text-xs text-emerald-100 flex items-center justify-between group"
+                  >
+                    <span>💻 Nuevas Tecnologías (Prof. Roa Nicolás)</span>
+                    <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveArea('educativa');
+                      onSendMessage('Explicar números enteros, ecuaciones y porcentajes de Matemáticas (Prof. Zaneta Sebastián)');
+                    }}
+                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 transition-all text-xs text-emerald-100 flex items-center justify-between group"
+                  >
+                    <span>🔢 Matemáticas (Prof. Zaneta Sebastián)</span>
+                    <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveArea('educativa');
+                      onSendMessage('Comprensión lectora, acentuación y notas formales de Lengua (Prof. Evans Erika)');
+                    }}
+                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 transition-all text-xs text-emerald-100 flex items-center justify-between group"
+                  >
+                    <span>📖 Lengua (Prof. Evans Erika)</span>
+                    <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveArea('educativa');
+                      onSendMessage('La célula, ecosistemas y salud en Cs. Naturales (Prof. Mundaca Yamila)');
+                    }}
+                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 transition-all text-xs text-emerald-100 flex items-center justify-between group"
+                  >
+                    <span>🌱 Cs. Naturales (Prof. Mundaca Yamila)</span>
+                    <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}
