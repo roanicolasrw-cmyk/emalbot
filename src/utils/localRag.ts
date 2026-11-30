@@ -138,11 +138,11 @@ export function generateLocalRagResponse(
 
   // Thematic classification
   const directNticx = /tecnolog|nticx|hardware|software|periferico|computadora|drive|nube|phishing|contraseñ|roa|inteligencia artificial|\bia\b|ciudades inteligentes|smart cities|big data/i.test(normQuery);
-  const directMath = /matematica|ecuacion|porcentaje|regla de tres|fraccion|perimetro|area|geometria|signos|entero|zaneta|angulo|angulos|vertice|triangulo|grados? sexagesimal|agudo|recto|obtuso|llano/i.test(normQuery);
-  const directLengua = /lengua|literatura|lectura|comprension|acentuaci|aguda|grave|esdrujula|tilde|nota formal|conector|paratexto|evans/i.test(normQuery);
-  const directCsNat = /natural|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|biotico|abiotico|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(normQuery);
-  const directCsSoc = /social|constitucion|art 14|derecho laboral|democracia/i.test(normQuery);
-  const directIngles = /ingles|english|to be|saludo/i.test(normQuery);
+  const directMath = /matematica|matematicas|ecuacion|ecuaciones|porcentaje|porcentajes|regla de tres|fraccion|fracciones|perimetro|superficie|geometria|signos|entero|enteros|zaneta|angulo|angulos|vertice|triangulo|grados? sexagesimal|agudo|recto|obtuso|llano|area\b/i.test(normQuery);
+  const directLengua = /lengua|literatura|lectura|comprension|expositivo|argumentativo|narrativo|texto|textos|estrategias|acentuaci|aguda|grave|esdrujula|tilde|nota formal|conector|conectores|paratexto|evans/i.test(normQuery);
+  const directCsNat = /natural|naturales|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|ecosistemas|biotico|abiotico|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(normQuery);
+  const directCsSoc = /social|sociales|constitucion|art 14|derecho laboral|democracia/i.test(normQuery);
+  const directIngles = /ingles|english|to be|saludos/i.test(normQuery);
   const directEdFis = /ed fisica|educacion fisica|ergonomia|postura|pausa activa/i.test(normQuery);
   const directEdi = /edi|plataforma|algoritmo/i.test(normQuery);
   const directTeachers = /quienes son los profesores|quienes son los docentes|nomina de profesores|nomina docente|profesores de la escuela|equipo docente/i.test(normQuery);
@@ -151,14 +151,14 @@ export function generateLocalRagResponse(
   const directMatricula = /matricula|inscripcion|inscribir|requisito|anotar|vacante|guemes|preinscripcion/i.test(normQuery);
   const isGreeting = /^(hola|buenas|buen dia|buenas tardes|buenas noches|que tal|saludos|quien sos)/i.test(normQuery);
 
-  const isNticx = directNticx || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'nuevas_tecnologias');
-  const isMath = directMath || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'matematicas');
-  const isLengua = directLengua || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'lengua');
-  const isCsNat = directCsNat || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_naturales');
-  const isCsSoc = directCsSoc || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_sociales');
-  const isIngles = directIngles || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ingles');
-  const isEdFis = directEdFis || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'educacion_fisica');
-  const isEdi = directEdi || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'edi_plataformas');
+  const isNticx = subject === 'nuevas_tecnologias' || directNticx || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'nuevas_tecnologias');
+  const isMath = subject === 'matematicas' || directMath || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'matematicas');
+  const isLengua = subject === 'lengua' || directLengua || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'lengua');
+  const isCsNat = subject === 'ciencias_naturales' || directCsNat || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_naturales');
+  const isCsSoc = subject === 'ciencias_sociales' || directCsSoc || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_sociales');
+  const isIngles = subject === 'ingles' || directIngles || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ingles');
+  const isEdFis = subject === 'educacion_fisica' || directEdFis || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'educacion_fisica');
+  const isEdi = subject === 'edi_plataformas' || directEdi || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'edi_plataformas');
 
   let responseText = '';
   let sourceTitle = 'Escuela N° 2702 EMAL';

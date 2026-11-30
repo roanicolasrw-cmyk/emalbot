@@ -119,40 +119,49 @@ export default function App() {
     fetchDriveStatus();
   }, []);
 
-  const handleSendMessage = async (text: string, simplify = false, exercise = false) => {
+  const handleSendMessage = async (
+    text: string,
+    simplify = false,
+    exercise = false,
+    explicitSubject?: SubjectType,
+    explicitArea?: AreaType
+  ) => {
     const isSimplifyReq = simplify || /simpl|sencill|facil|no entendi|con peras|mas simple|ejemplo cotidiano|explicar este concepto/i.test(text);
     const isExerciseReq = exercise || /ejercicio|practica/i.test(text);
 
-    let targetSubject: SubjectType = activeSubject;
-    let targetArea: AreaType = activeArea;
+    let targetSubject: SubjectType = explicitSubject || activeSubject;
+    let targetArea: AreaType = explicitArea || (explicitSubject ? (['inscripciones', 'vacantes', 'tramites', 'horarios', 'secretaria'].includes(explicitSubject) ? 'institucional' : 'educativa') : activeArea);
 
     const norm = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-    if (/inteligencia artificial|\bia\b|nticx|tecnolog|hardware|software|computad|drive|phishing|roa|ciudades inteligentes|smart cities|big data/i.test(norm)) {
+    if (explicitSubject) {
+      targetSubject = explicitSubject;
+      targetArea = explicitArea || (['inscripciones', 'vacantes', 'tramites', 'horarios', 'secretaria'].includes(explicitSubject) ? 'institucional' : 'educativa');
+    } else if (/inteligencia artificial|\bia\b|nticx|tecnolog|hardware|software|computad|drive|phishing|roa|ciudades inteligentes|smart cities|big data/i.test(norm)) {
       targetSubject = 'nuevas_tecnologias';
       targetArea = 'educativa';
-    } else if (/matematica|ecuacion|porcentaje|fraccion|regla de tres|zaneta|geometria|signos|entero|angulo|angulos|vertice|triangulo|grados? sexagesimal|agudo|recto|obtuso|llano|perimetro|area/i.test(norm)) {
-      targetSubject = 'matematicas';
-      targetArea = 'educativa';
-    } else if (/lengua|literatura|acentuaci|aguda|grave|esdrujula|tilde|nota formal|evans/i.test(norm)) {
+    } else if (/lengua|literatura|lectura|comprension|expositivo|argumentativo|narrativo|texto|textos|estrategias|acentuaci|aguda|grave|esdrujula|tilde|nota formal|conector|conectores|paratexto|evans/i.test(norm)) {
       targetSubject = 'lengua';
       targetArea = 'educativa';
-    } else if (/natural|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|biotico|abiotico|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(norm)) {
+    } else if (/matematica|matematicas|ecuacion|ecuaciones|porcentaje|porcentajes|fraccion|fracciones|regla de tres|zaneta|geometria|signos|entero|enteros|angulo|angulos|vertice|triangulo|grados? sexagesimal|agudo|recto|obtuso|llano|perimetro|superficie|area\b/i.test(norm)) {
+      targetSubject = 'matematicas';
+      targetArea = 'educativa';
+    } else if (/natural|naturales|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|ecosistemas|biotico|abiotico|trofica|troficas|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(norm)) {
       targetSubject = 'ciencias_naturales';
       targetArea = 'educativa';
-    } else if (/social|constitucion|art 14|derecho laboral|democracia/i.test(norm)) {
+    } else if (/social|sociales|constitucion|art 14|derecho laboral|democracia/i.test(norm)) {
       targetSubject = 'ciencias_sociales';
       targetArea = 'educativa';
-    } else if (/ingles|english|to be/i.test(norm)) {
+    } else if (/ingles|english|to be|saludos/i.test(norm)) {
       targetSubject = 'ingles';
       targetArea = 'educativa';
-    } else if (/ed fisica|educacion fisica|ergonomia/i.test(norm)) {
+    } else if (/ed fisica|educacion fisica|ergonomia|postura|pausa activa/i.test(norm)) {
       targetSubject = 'educacion_fisica';
       targetArea = 'educativa';
     } else if (/edi|plataforma|algoritmo/i.test(norm)) {
       targetSubject = 'edi_plataformas';
       targetArea = 'educativa';
-    } else if (/profesor|docente|nomina/i.test(norm)) {
+    } else if (/profesor|profesora|docente|docentes|nomina/i.test(norm)) {
       targetSubject = 'docentes';
       targetArea = 'educativa';
     } else if (/matricula|inscripcion|inscribir|anotar|requisito|vacante|guemes/i.test(norm)) {
@@ -257,9 +266,13 @@ export default function App() {
   };
 
   const handleSelectPromptFromCards = (promptText: string, subject: SubjectType) => {
+    const area: AreaType = ['inscripciones', 'vacantes', 'tramites', 'horarios', 'secretaria'].includes(subject)
+      ? 'institucional'
+      : 'educativa';
     setActiveTab('chat');
     setActiveSubject(subject);
-    handleSendMessage(promptText);
+    setActiveArea(area);
+    handleSendMessage(promptText, false, false, subject, area);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

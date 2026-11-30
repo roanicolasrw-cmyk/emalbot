@@ -358,11 +358,11 @@ export default async function handler(req: any, res: any) {
 
   // Thematic detection
   const directNticx = /tecnolog|nticx|hardware|software|periferico|computadora|drive|nube|phishing|contraseñ|roa|inteligencia artificial|\bia\b|ciudades inteligentes|smart cities|big data/i.test(normQuery);
-  const directMath = /matematica|ecuacion|porcentaje|regla de tres|fraccion|perimetro|area|geometria|signos|entero|zaneta|angulo|angulos|vertice|triangulo|grados? sexagesimal|agudo|recto|obtuso|llano/i.test(normQuery);
-  const directLengua = /lengua|literatura|lectura|comprension|acentuaci|aguda|grave|esdrujula|tilde|nota formal|conector|paratexto|evans/i.test(normQuery);
-  const directCsNat = /natural|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|biotico|abiotico|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(normQuery);
-  const directCsSoc = /social|constitucion|art 14|derecho laboral|democracia/i.test(normQuery);
-  const directIngles = /ingles|english|to be|saludo/i.test(normQuery);
+  const directMath = /matematica|matematicas|ecuacion|ecuaciones|porcentaje|porcentajes|regla de tres|fraccion|fracciones|perimetro|superficie|geometria|signos|entero|enteros|zaneta|angulo|angulos|vertice|triangulo|grados? sexagesimal|agudo|recto|obtuso|llano|area\b/i.test(normQuery);
+  const directLengua = /lengua|literatura|lectura|comprension|expositivo|argumentativo|narrativo|texto|textos|estrategias|acentuaci|aguda|grave|esdrujula|tilde|nota formal|conector|conectores|paratexto|evans/i.test(normQuery);
+  const directCsNat = /natural|naturales|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|ecosistemas|biotico|abiotico|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(normQuery);
+  const directCsSoc = /social|sociales|constitucion|art 14|derecho laboral|democracia/i.test(normQuery);
+  const directIngles = /ingles|english|to be|saludos/i.test(normQuery);
   const directEdFis = /ed fisica|educacion fisica|salud|ergonomia|postura|pausa activa/i.test(normQuery);
   const directEdi = /edi|plataforma|algoritmo/i.test(normQuery);
   const directTeachers = /quienes son los profesores|quienes son los docentes|nomina de profesores|nomina docente|profesores de la escuela|equipo docente/i.test(normQuery);
@@ -371,14 +371,14 @@ export default async function handler(req: any, res: any) {
   const directMatricula = /matricula|inscripcion|inscribir|requisito|anotar|vacante|guemes|preinscripcion/i.test(normQuery);
   const isGreeting = /^(hola|buenas|buen dia|buenas tardes|buenas noches|que tal|saludos|quien sos)/i.test(normQuery);
 
-  const isNticx = directNticx || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'nuevas_tecnologias');
-  const isMath = directMath || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'matematicas');
-  const isLengua = directLengua || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'lengua');
-  const isCsNat = directCsNat || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_naturales');
-  const isCsSoc = directCsSoc || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_sociales');
-  const isIngles = directIngles || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ingles');
-  const isEdFis = directEdFis || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'educacion_fisica');
-  const isEdi = directEdi || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'edi_plataformas');
+  const isNticx = subject === 'nuevas_tecnologias' || directNticx || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'nuevas_tecnologias');
+  const isMath = subject === 'matematicas' || directMath || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'matematicas');
+  const isLengua = subject === 'lengua' || directLengua || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'lengua');
+  const isCsNat = subject === 'ciencias_naturales' || directCsNat || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_naturales');
+  const isCsSoc = subject === 'ciencias_sociales' || directCsSoc || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_sociales');
+  const isIngles = subject === 'ingles' || directIngles || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ingles');
+  const isEdFis = subject === 'educacion_fisica' || directEdFis || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'educacion_fisica');
+  const isEdi = subject === 'edi_plataformas' || directEdi || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'edi_plataformas');
 
   const isIaQuery = /inteligencia artificial|\bia\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistIa);
   const isHwSwQuery = /hardware|software/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistHwSw);
@@ -394,60 +394,35 @@ export default async function handler(req: any, res: any) {
   const isNotaFormalQuery = /nota formal|destinatario|carta/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistNotaFormal);
   const isCelulaQuery = /celula|procariota|eucariota/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistCelula);
   const isEcosistemasQuery = /ecosistema|cadena trofica|biotico|abiotico/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcosistema);
-  const directLengua = /lengua|literatura|lectura|comprension|acentuaci|aguda|grave|esdrujula|tilde|nota formal|conector|paratexto|evans/i.test(normQuery);
-  const directCsNat = /natural|seres? vivos?|ser vivo|biolog|celula|procariota|eucariota|ecosistema|biotico|abiotico|materia|estado|mezcla|fotosintesis|cloroplast|organismo|planta|animal|nutricion|salud sexual|esi|cuerpo humano|mundaca/i.test(normQuery);
-  const directCsSoc = /social|constitucion|art 14|derecho laboral|democracia/i.test(normQuery);
-  const directIngles = /ingles|english|to be|saludo/i.test(normQuery);
-  const directEdFis = /ed fisica|educacion fisica|salud|ergonomia|postura|pausa activa/i.test(normQuery);
-  const directEdi = /edi|plataforma|algoritmo/i.test(normQuery);
-  const directTeachers = /quienes son los profesores|quienes son los docentes|nomina de profesores|nomina docente|profesores de la escuela|equipo docente/i.test(normQuery);
-  const directHorarios = /horario|atencion|cuando atiende|abierto|turno/i.test(normQuery);
-  const directTramites = /constancia|alumno regular|certificado|pase|equivalencia|tramite|justificativo/i.test(normQuery);
-  const directMatricula = /matricula|inscripcion|inscribir|requisito|anotar|vacante|guemes|preinscripcion/i.test(normQuery);
-  const isGreeting = /^(hola|buenas|buen dia|buenas tardes|buenas noches|que tal|saludos|quien sos)/i.test(normQuery);
-
-  const isNticx = directNticx || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'nuevas_tecnologias');
-  const isMath = directMath || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'matematicas');
-  const isLengua = directLengua || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'lengua');
-  const isCsNat = directCsNat || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_naturales');
-  const isCsSoc = directCsSoc || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ciencias_sociales');
-  const isIngles = directIngles || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'ingles');
-  const isEdFis = directEdFis || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'educacion_fisica');
-  const isEdi = directEdi || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'edi_plataformas');
-
-  const isIaQuery = /inteligencia artificial|\bia\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistIa);
-  const isHwSwQuery = /hardware|software/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistHwSw);
-  const isPhishingQuery = /phishing|contraseñ|estafa|seguridad digital/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPhishing);
-  const isSeresVivosQuery = /seres? vivos?|ser vivo|organismo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistSeresVivos);
 
   // Document selection
   let selectedDoc: SyncedDoc;
   if (directTeachers) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-docentes-nomina')!;
-  } else if (isMath) {
-    selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-matematicas')!;
-  } else if (isNticx) {
-    selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-nticx')!;
-  } else if (isLengua) {
+  } else if (subject === 'lengua' || directLengua) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-lengua')!;
-  } else if (isCsNat) {
+  } else if (subject === 'matematicas' || directMath) {
+    selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-matematicas')!;
+  } else if (subject === 'nuevas_tecnologias' || directNticx) {
+    selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-nticx')!;
+  } else if (subject === 'ciencias_naturales' || directCsNat) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-cs-naturales')!;
-  } else if (isCsSoc) {
+  } else if (subject === 'ciencias_sociales' || directCsSoc) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-cs-sociales')!;
-  } else if (isIngles) {
+  } else if (subject === 'ingles' || directIngles) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-ingles')!;
-  } else if (isEdFis) {
+  } else if (subject === 'educacion_fisica' || directEdFis) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-ed-fisica')!;
-  } else if (isEdi) {
+  } else if (subject === 'edi_plataformas' || directEdi) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-edi-plataformas')!;
-  } else if (directHorarios) {
+  } else if (subject === 'horarios' || directHorarios) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-horarios-sec')!;
-  } else if (directTramites) {
+  } else if (subject === 'tramites' || directTramites) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-tramites-cert')!;
-  } else if (directMatricula) {
+  } else if (subject === 'inscripciones' || directMatricula) {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-mat-2027')!;
-  } else if (area === 'educativa' || subject === 'ciencias_naturales') {
-    selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-cs-naturales')!;
+  } else if (area === 'educativa') {
+    selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-lengua')!;
   } else {
     selectedDoc = KNOWLEDGE_DOCUMENTS.find(d => d.id === 'doc-mat-2027')!;
   }
