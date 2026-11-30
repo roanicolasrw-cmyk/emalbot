@@ -184,132 +184,125 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
       {/* Messages Thread Container */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.length === 0 && (
-          <div className="h-full flex flex-col items-center justify-center text-center p-4 sm:p-6 text-slate-400 overflow-y-auto">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 flex items-center justify-center mb-3 shadow-xl ring-2 ring-sky-500/30 overflow-hidden shrink-0">
-              {!logoError ? (
-                <img
-                  src="/assets/aistudio/Logo_educativo_azul_EMALBOT_b5d3d995.png"
-                  alt="EMALBOT Asistente Educativo"
-                  referrerPolicy="no-referrer"
-                  onError={() => setLogoError(true)}
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <Bot className="w-10 h-10 text-sky-600" />
-              )}
-            </div>
-            <h3 className="text-base sm:text-lg font-bold text-white mb-1">
-              ¡Hola! Soy EMALBOT, tu Asistente Virtual
-            </h3>
-            <p className="text-xs max-w-lg text-slate-400 mb-5 leading-relaxed">
-              Escuela N° 2702 EMAL. Seleccioná si querés consultar trámites de Secretaría o estudiar un tema especial de materias:
-            </p>
-
-            <div className="w-full max-w-2xl space-y-4 text-left">
-              {/* Bloque 1: Consultas de Secretaría e Institucional */}
-              <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-sky-500/40 shadow-md">
-                <div className="flex items-center gap-2 mb-2.5">
-                  <Building2 className="w-4 h-4 text-sky-400" />
-                  <span className="text-xs font-bold text-sky-300 uppercase tracking-wider">
-                    🏛️ Consultas de Secretaría e Institucional
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveArea('institucional');
-                      onSendMessage('¿Cuáles son los requisitos y el formulario de preinscripción para Matrícula 2027?');
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/50 transition-all text-xs text-sky-100 flex items-center justify-between group"
-                  >
-                    <span>📋 Requisitos y Preinscripción Matrícula 2027</span>
-                    <CornerDownLeft className="w-3.5 h-3.5 text-sky-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveArea('institucional');
-                      onSendMessage('¿En qué horario atiende la Secretaría y Preceptoría de la Escuela N° 2702 EMAL?');
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/50 transition-all text-xs text-sky-100 flex items-center justify-between group"
-                  >
-                    <span>⏰ Horarios de Secretaría (19:15 a 22:15 hs)</span>
-                    <CornerDownLeft className="w-3.5 h-3.5 text-sky-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveArea('institucional');
-                      onSendMessage('¿Cómo solicito una constancia de alumno regular o pase laboral?');
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/60 border border-slate-800 hover:border-sky-500/50 transition-all text-xs text-sky-100 flex items-center justify-between group sm:col-span-2"
-                  >
-                    <span>📄 Trámites, Certificados y Constancias de Alumno Regular</span>
-                    <CornerDownLeft className="w-3.5 h-3.5 text-sky-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
-                </div>
+          <div className="h-full flex flex-col items-center justify-between text-center p-4 sm:p-6 text-slate-400 overflow-y-auto">
+            {/* Center: Large Logo & Main Greeting */}
+            <div className="my-auto flex flex-col items-center justify-center space-y-3 max-w-lg">
+              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-white p-2.5 flex items-center justify-center shadow-2xl shadow-sky-500/20 ring-4 ring-sky-500/40 overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                {!logoError ? (
+                  <img
+                    src="/assets/aistudio/Logo_educativo_azul_EMALBOT_b5d3d995.png"
+                    alt="Logo oficial de EMALBOT Asistente Educativo"
+                    referrerPolicy="no-referrer"
+                    onError={() => setLogoError(true)}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <Bot className="w-20 h-20 text-sky-600" />
+                )}
               </div>
 
-              {/* Bloque 2: Materias y Temas Especiales */}
-              <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-emerald-500/40 shadow-md">
-                <div className="flex items-center gap-2 mb-2.5">
-                  <BookOpen className="w-4 h-4 text-emerald-400" />
-                  <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider">
-                    📚 Materias y Temas Especiales (Educativas)
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveArea('educativa');
-                      onSendMessage('Diferencia entre Hardware y Software, uso de Google Drive y Phishing (Prof. Roa Nicolás)');
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 transition-all text-xs text-emerald-100 flex items-center justify-between group"
-                  >
-                    <span>💻 Nuevas Tecnologías (Prof. Roa Nicolás)</span>
-                    <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
+              <div>
+                <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white mb-1">
+                  ¡Hola! Soy EMALBOT, tu Asistente Virtual
+                </h3>
+                <p className="text-xs font-semibold text-sky-300 mb-2">
+                  Escuela Municipal de Aprendizaje Laboral N° 2702 (EMAL)
+                </p>
+                <p className="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto">
+                  Estoy para ayudarte con consultas de **Secretaría (Matrícula 2027)** y contenidos de tus materias (**Nuevas Tecnologías, Matemáticas, Lengua, Cs. Naturales**).
+                </p>
+              </div>
+            </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveArea('educativa');
-                      onSendMessage('Explicar números enteros, ecuaciones y porcentajes de Matemáticas (Prof. Zaneta Sebastián)');
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 transition-all text-xs text-emerald-100 flex items-center justify-between group"
-                  >
-                    <span>🔢 Matemáticas (Prof. Zaneta Sebastián)</span>
-                    <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
+            {/* Bottom: Compact Query Suggestions (Small Pills) */}
+            <div className="w-full max-w-2xl pt-3 border-t border-slate-800/80 mt-auto shrink-0">
+              <div className="flex items-center justify-between mb-2 px-1 text-[11px] font-semibold text-slate-400">
+                <span className="flex items-center gap-1.5 text-sky-400">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  Sugerencias de consulta rápida:
+                </span>
+                <span className="text-[10px] text-slate-500 hidden sm:inline">
+                  Presioná una opción o escribí tu consulta abajo
+                </span>
+              </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveArea('educativa');
-                      onSendMessage('Comprensión lectora, acentuación y notas formales de Lengua (Prof. Evans Erika)');
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 transition-all text-xs text-emerald-100 flex items-center justify-between group"
-                  >
-                    <span>📖 Lengua (Prof. Evans Erika)</span>
-                    <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
+              <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveArea('institucional');
+                    onSendMessage('¿Cuáles son los requisitos y preinscripción para Matrícula 2027?', false, false, 'inscripciones', 'institucional');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-sky-950/80 border border-slate-800 hover:border-sky-500/50 text-sky-200 transition-all flex items-center gap-1.5 hover:scale-[1.02]"
+                >
+                  <span>📋 Requisitos Matrícula 2027</span>
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveArea('educativa');
-                      onSendMessage('La célula, ecosistemas y salud en Cs. Naturales (Prof. Mundaca Yamila)');
-                    }}
-                    className="p-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 transition-all text-xs text-emerald-100 flex items-center justify-between group"
-                  >
-                    <span>🌱 Cs. Naturales (Prof. Mundaca Yamila)</span>
-                    <CornerDownLeft className="w-3.5 h-3.5 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveArea('institucional');
+                    onSendMessage('¿En qué horario atiende la Secretaría y Preceptoría de la Escuela N° 2702 EMAL?', false, false, 'horarios', 'institucional');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-sky-950/80 border border-slate-800 hover:border-sky-500/50 text-sky-200 transition-all flex items-center gap-1.5 hover:scale-[1.02]"
+                >
+                  <span>⏰ Horarios (19:15 a 22:15 hs)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveArea('institucional');
+                    onSendMessage('¿Cómo pido una constancia de alumno regular?', false, false, 'tramites', 'institucional');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-sky-950/80 border border-slate-800 hover:border-sky-500/50 text-sky-200 transition-all flex items-center gap-1.5 hover:scale-[1.02]"
+                >
+                  <span>📄 Constancia Alumno Regular</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveArea('educativa');
+                    onSendMessage('Diferencia entre Hardware y Software, uso de Google Drive y Phishing (Prof. Roa Nicolás)', false, false, 'nuevas_tecnologias', 'educativa');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-950/80 border border-slate-800 hover:border-emerald-500/50 text-emerald-200 transition-all flex items-center gap-1.5 hover:scale-[1.02]"
+                >
+                  <span>💻 Nuevas Tecnologías (Prof. Roa Nicolás)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveArea('educativa');
+                    onSendMessage('Explicar números enteros, ecuaciones y porcentajes de Matemáticas (Prof. Zaneta Sebastián)', false, false, 'matematicas', 'educativa');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-950/80 border border-slate-800 hover:border-emerald-500/50 text-emerald-200 transition-all flex items-center gap-1.5 hover:scale-[1.02]"
+                >
+                  <span>🔢 Matemáticas (Prof. Zaneta Sebastián)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveArea('educativa');
+                    onSendMessage('Comprensión lectora, acentuación y nota formal (Prof. Evans Erika)', false, false, 'lengua', 'educativa');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-950/80 border border-slate-800 hover:border-emerald-500/50 text-emerald-200 transition-all flex items-center gap-1.5 hover:scale-[1.02]"
+                >
+                  <span>📖 Lengua (Prof. Evans Erika)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveArea('educativa');
+                    onSendMessage('La célula, ecosistemas y salud en Cs. Naturales (Prof. Mundaca Yamila)', false, false, 'ciencias_naturales', 'educativa');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-emerald-950/80 border border-slate-800 hover:border-emerald-500/50 text-emerald-200 transition-all flex items-center gap-1.5 hover:scale-[1.02]"
+                >
+                  <span>🌱 Cs. Naturales (Prof. Mundaca Yamila)</span>
+                </button>
               </div>
             </div>
           </div>
