@@ -184,10 +184,10 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
       {/* Messages Thread Container */}
       <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4">
         {messages.length === 0 && (
-          <div className="h-full flex flex-col items-center justify-between text-center p-2.5 sm:p-5 text-slate-400 overflow-hidden">
+          <div className="h-full flex flex-col items-center justify-between text-center p-2 sm:p-4 text-slate-400 overflow-hidden">
             {/* Center: Large Logo & Main Greeting */}
-            <div className="my-auto flex flex-col items-center justify-center space-y-2.5 max-w-lg">
-              <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl bg-white p-2 flex items-center justify-center shadow-2xl shadow-sky-500/20 ring-4 ring-sky-500/40 overflow-hidden transform hover:scale-105 transition-transform duration-300">
+            <div className="my-auto flex flex-col items-center justify-center space-y-2 max-w-lg py-1">
+              <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-white p-2 flex items-center justify-center shadow-2xl shadow-sky-500/20 ring-4 ring-sky-500/40 overflow-hidden transform hover:scale-105 transition-transform duration-300 shrink-0">
                 {!logoError ? (
                   <img
                     src="/assets/aistudio/Logo_educativo_azul_EMALBOT_b5d3d995.png"
@@ -197,19 +197,19 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                     className="w-full h-full object-contain"
                   />
                 ) : (
-                  <Bot className="w-20 h-20 text-sky-600" />
+                  <Bot className="w-14 h-14 text-sky-600" />
                 )}
               </div>
 
-              <div>
-                <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white mb-1">
+              <div className="space-y-1">
+                <h3 className="text-lg sm:text-2xl font-black tracking-tight text-white">
                   ¡Hola! Soy EMALBOT, tu Asistente Virtual
                 </h3>
-                <p className="text-xs font-semibold text-sky-300 mb-2">
+                <p className="text-xs font-bold text-sky-400">
                   Escuela Municipal de Aprendizaje Laboral N° 2702 (EMAL)
                 </p>
-                <p className="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto">
-                  Estoy para ayudarte con consultas de **Secretaría (Matrícula 2027)** y contenidos de tus materias (**Nuevas Tecnologías, Matemáticas, Lengua, Cs. Naturales**).
+                <p className="text-xs text-slate-300 leading-relaxed max-w-md mx-auto pt-1">
+                  Estoy para ayudarte con consultas de <strong className="text-sky-300 font-semibold">Secretaría (Matrícula 2027)</strong> y contenidos de tus materias (<strong className="text-emerald-300 font-semibold">Nuevas Tecnologías, Matemáticas, Lengua y Cs. Naturales</strong>).
                 </p>
               </div>
             </div>
