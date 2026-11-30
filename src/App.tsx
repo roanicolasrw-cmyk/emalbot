@@ -260,6 +260,7 @@ export default function App() {
     setActiveTab('chat');
     setActiveSubject(subject);
     handleSendMessage(promptText);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleAddCustomDriveDoc = async (
@@ -411,6 +412,19 @@ export default function App() {
               </div>
             </section>
 
+            {/* Asistente Virtual EMALBOT (Chat principal en la parte superior) */}
+            <ChatArea
+              messages={messages}
+              onSendMessage={handleSendMessage}
+              isLoading={isLoading}
+              activeArea={activeArea}
+              setActiveArea={setActiveArea}
+              activeSubject={activeSubject}
+              setActiveSubject={setActiveSubject}
+              suggestedFollowUps={suggestedFollowUps}
+            />
+
+            {/* Secciones Informativas y Tarjetas de Materias / Secretaría */}
             {activeArea === 'institucional' ? (
               <InstitutionalSection
                 onSelectPrompt={handleSelectPromptFromCards}
@@ -424,17 +438,6 @@ export default function App() {
                 setActiveSubject={setActiveSubject}
               />
             )}
-
-            <ChatArea
-              messages={messages}
-              onSendMessage={handleSendMessage}
-              isLoading={isLoading}
-              activeArea={activeArea}
-              setActiveArea={setActiveArea}
-              activeSubject={activeSubject}
-              setActiveSubject={setActiveSubject}
-              suggestedFollowUps={suggestedFollowUps}
-            />
           </div>
         )}
 
