@@ -59,6 +59,29 @@ export const StandDemoSection: React.FC<StandDemoSectionProps> = ({
   const [isQuerying, setIsQuerying] = useState(false);
   const [demoResponse, setDemoResponse] = useState<LiveDemoResponse | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState<string>('');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      const loadVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        const spanishVoices = voices.filter(v => v.lang.toLowerCase().startsWith('es'));
+        const listToUse = spanishVoices.length > 0 ? spanishVoices : voices;
+        setAvailableVoices(listToUse);
+
+        if (listToUse.length > 0 && !selectedVoiceURI) {
+          const defaultVoice = listToUse.find(v => v.lang.toLowerCase().includes('ar')) ||
+                               listToUse.find(v => /google|natural|online|sabina|dalia|jorge|monica/i.test(v.name)) ||
+                               listToUse[0];
+          if (defaultVoice) setSelectedVoiceURI(defaultVoice.voiceURI);
+        }
+      };
+
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }, []);
 
   const applyPreset = async (
     preset: 'roa' | 'zaneta' | 'evans' | 'mundaca' | 'secretaria'
@@ -201,6 +224,15 @@ export const StandDemoSection: React.FC<StandDemoSectionProps> = ({
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = 'es-AR';
     u.rate = 0.95;
+
+    if (selectedVoiceURI && availableVoices.length > 0) {
+      const voiceObj = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
+      if (voiceObj) {
+        u.voice = voiceObj;
+        u.lang = voiceObj.lang;
+      }
+    }
+
     u.onend = () => setIsSpeaking(false);
     u.onerror = () => setIsSpeaking(false);
     setIsSpeaking(true);
@@ -572,27 +604,44 @@ export const StandDemoSection: React.FC<StandDemoSectionProps> = ({
                   )}
 
                   <div className="p-4 rounded-xl bg-slate-950 border border-sky-500/30">
-                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 gap-2 flex-wrap">
                       <span className="text-xs font-bold text-sky-300">
                         Respuesta Generada por EMALBOT
                       </span>
-                      <button
-                        type="button"
-                        onClick={handleSpeakResponse}
-                        className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-200 flex items-center gap-1"
-                      >
-                        {isSpeaking ? (
-                          <>
-                            <VolumeX className="w-3.5 h-3.5 text-sky-400" />
-                            <span>Detener voz</span>
-                          </>
-                        ) : (
-                          <>
-                            <Volume2 className="w-3.5 h-3.5 text-sky-400" />
-                            <span>Escuchar</span>
-                          </>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={handleSpeakResponse}
+                          className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-200 flex items-center gap-1"
+                        >
+                          {isSpeaking ? (
+                            <>
+                              <VolumeX className="w-3.5 h-3.5 text-sky-400" />
+                              <span>Detener voz</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="w-3.5 h-3.5 text-sky-400" />
+                              <span>Escuchar</span>
+                            </>
+                          )}
+                        </button>
+
+                        {availableVoices.length > 1 && (
+                          <select
+                            value={selectedVoiceURI}
+                            onChange={(e) => setSelectedVoiceURI(e.target.value)}
+                            className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-sky-300 focus:outline-none focus:border-sky-500 max-w-[160px] truncate"
+                            title="Seleccionar voz"
+                          >
+                            {availableVoices.map((v) => (
+                              <option key={v.voiceURI} value={v.voiceURI}>
+                                🗣️ {v.name.replace(/Microsoft|Google|Apple|Desktop|Online \(Natural\)/gi, '').trim() || v.name} ({v.lang})
+                              </option>
+                            ))}
+                          </select>
                         )}
-                      </button>
+                      </div>
                     </div>
                     <div className="prose prose-invert prose-xs max-w-none text-xs leading-relaxed">
                       <ReactMarkdown>{demoResponse.text}</ReactMarkdown>

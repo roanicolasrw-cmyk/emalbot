@@ -46,6 +46,8 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
   const [expandedTraceId, setExpandedTraceId] = useState<string | null>(null);
   const [isListening, setIsListening] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState<string>('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -55,6 +57,27 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
   useEffect(() => {
     scrollToBottom();
   }, [messages, isLoading]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      const loadVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        const spanishVoices = voices.filter(v => v.lang.toLowerCase().startsWith('es'));
+        const listToUse = spanishVoices.length > 0 ? spanishVoices : voices;
+        setAvailableVoices(listToUse);
+
+        if (listToUse.length > 0 && !selectedVoiceURI) {
+          const defaultVoice = listToUse.find(v => v.lang.toLowerCase().includes('ar')) ||
+                               listToUse.find(v => /google|natural|online|sabina|dalia|jorge|monica/i.test(v.name)) ||
+                               listToUse[0];
+          if (defaultVoice) setSelectedVoiceURI(defaultVoice.voiceURI);
+        }
+      };
+
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }, []);
 
   const handleSpeak = (id: string, text: string) => {
     if ('speechSynthesis' in window) {
@@ -69,6 +92,14 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
       const utterance = new SpeechSynthesisUtterance(cleanedText);
       utterance.lang = 'es-AR';
       utterance.rate = 0.95;
+
+      if (selectedVoiceURI && availableVoices.length > 0) {
+        const voiceObj = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
+        if (voiceObj) {
+          utterance.voice = voiceObj;
+          utterance.lang = voiceObj.lang;
+        }
+      }
 
       utterance.onend = () => setSpeakingMessageId(null);
       utterance.onerror = () => setSpeakingMessageId(null);
@@ -435,7 +466,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                 {/* Action Buttons for Model Responses */}
                 {msg.role === 'model' && (
                   <div className="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px] flex-wrap">
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2 flex-wrap gap-y-1.5">
                       <button
                         type="button"
                         onClick={() => handleSpeak(msg.id, msg.content)}
@@ -458,6 +489,21 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                           </>
                         )}
                       </button>
+
+                      {availableVoices.length > 1 && (
+                        <select
+                          value={selectedVoiceURI}
+                          onChange={(e) => setSelectedVoiceURI(e.target.value)}
+                          className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-sky-300 focus:outline-none focus:border-sky-500 max-w-[170px] truncate"
+                          title="Cambiar voz para la lectura"
+                        >
+                          {availableVoices.map((v) => (
+                            <option key={v.voiceURI} value={v.voiceURI}>
+                              🗣️ {v.name.replace(/Microsoft|Google|Apple|Desktop|Online \(Natural\)/gi, '').trim() || v.name} ({v.lang})
+                            </option>
+                          ))}
+                        </select>
+                      )}
 
                       <button
                         type="button"
