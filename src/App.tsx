@@ -375,9 +375,9 @@ export default function App() {
       />
 
       {/* Main Content Body */}
-      <main className={`flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 ${activeTab === 'chat' ? 'py-2 sm:py-3 flex flex-col overflow-hidden h-[calc(100vh-65px)]' : 'py-6'}`}>
+      <main className={`flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 ${activeTab === 'chat' ? 'py-1 sm:py-2.5 flex flex-col min-h-[calc(100vh-80px)]' : 'py-6'}`}>
         {activeTab === 'chat' && (
-          <div className="w-full flex-1 flex flex-col overflow-hidden h-full">
+          <div className="w-full flex-1 flex flex-col h-full">
             {/* Asistente Virtual EMALBOT (Inicio Principal Exclusivo) */}
             <ChatArea
               messages={messages}
