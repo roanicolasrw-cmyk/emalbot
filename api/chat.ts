@@ -380,20 +380,21 @@ export default async function handler(req: any, res: any) {
   const isEdFis = subject === 'educacion_fisica' || directEdFis || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'educacion_fisica');
   const isEdi = subject === 'edi_plataformas' || directEdi || ((isSimplifyReq || isExerciseReq) && inferredSubject === 'edi_plataformas');
 
-  const isIaQuery = /inteligencia artificial|\bia\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistIa);
-  const isHwSwQuery = /hardware|software/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistHwSw);
-  const isPhishingQuery = /phishing|contraseñ|estafa|seguridad digital/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPhishing);
-  const isSeresVivosQuery = /seres? vivos?|ser vivo|organismo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistSeresVivos);
-  const isAngulosQuery = /angulo|angulos|vertice|grados? sexagesimal|agudo|recto|obtuso|llano/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAngulos);
-  const isEcuacionesQuery = /ecuacion|ecuaciones|incognita|despejar|\bx\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcuaciones);
-  const isPorcentajesQuery = /porcentaje|porcentajes|descuento|recargo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPorcentajes);
-  const isEnterosQuery = /entero|enteros|regla de signos|signos|numeros negativos|negativo|positivo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEnteros);
-  const isFraccionesQuery = /fraccion|fracciones|numerador|denominador/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistFracciones);
-  const isPerimetroAreaQuery = /perimetro|area|superficie/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPerimetroArea);
-  const isAcentuacionQuery = /acentuaci|aguda|grave|esdrujula|tilde/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAcentuacion);
-  const isNotaFormalQuery = /nota formal|destinatario|carta/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistNotaFormal);
-  const isCelulaQuery = /celula|procariota|eucariota/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistCelula);
-  const isEcosistemasQuery = /ecosistema|cadena trofica|biotico|abiotico/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcosistema);
+  const isIaQuery = /\binteligencia artificial\b|\bia\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistIa);
+  const isHwSwQuery = /\bhardware\b|\bsoftware\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistHwSw);
+  const isPhishingQuery = /\bphishing\b|\bestafa\b|\bseguridad digital\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPhishing);
+  const isSeresVivosQuery = /\bseres? vivos?\b|\borganismo\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistSeresVivos);
+  const isAngulosQuery = /\bangulo\b|\bangulos\b|\bvertice\b|grados? sexagesimal|\bagudo\b|\brecto\b|\bobtuso\b|\bllano\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAngulos);
+  const isEcuacionesQuery = /\becuacion\b|\becuaciones\b|\bincognita\b|\bdespejar\b|\bx\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcuaciones);
+  const isPorcentajesQuery = /\bporcentaje\b|\bporcentajes\b|\bdescuento\b|\brecargo\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPorcentajes);
+  const isEnterosQuery = /\bentero\b|\benteros\b|regla de signos|\bsignos\b|numeros negativos|\bnegativo\b|\bnegativos\b|\bpositivo\b|\bpositivos\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEnteros);
+  const isFraccionesQuery = /\bfraccion\b|\bfracciones\b|\bnumerador\b|\bdenominador\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistFracciones);
+  const isPerimetroAreaQuery = /\bperimetro\b|\barea\b|\bsuperficie\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPerimetroArea);
+  const isAcentuacionQuery = /\bacentuaci|\baguda\b|\bgrave\b|\besdrujula\b|\btilde\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAcentuacion);
+  const isNotaFormalQuery = /\bnota formal\b|\bdestinatario\b|\bcarta\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistNotaFormal);
+  const isComprensionLectoraQuery = /\bcomprension\b|\blectora\b|\bexpositivo\b|\bargumentativo\b|\btexto\b|\btextos\b|\bestrategias\b/i.test(normQuery);
+  const isCelulaQuery = /\bcelula\b|\bprocariota\b|\beucariota\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistCelula);
+  const isEcosistemasQuery = /\becosistema\b|\becosistemas\b|cadena trofica|\bbiotico\b|\babiotico\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcosistema);
 
   // Document selection
   let selectedDoc: SyncedDoc;

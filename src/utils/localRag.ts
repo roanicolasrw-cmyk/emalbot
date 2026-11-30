@@ -165,20 +165,21 @@ export function generateLocalRagResponse(
   let categoryLabel = 'Institucional';
 
   // Specific query detectors
-  const isIaQuery = /inteligencia artificial|\bia\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistIa);
-  const isHwSwQuery = /hardware|software/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistHwSw);
-  const isPhishingQuery = /phishing|contraseñ|estafa|seguridad digital/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPhishing);
-  const isSeresVivosQuery = /seres? vivos?|ser vivo|organismo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistSeresVivos);
-  const isAngulosQuery = /angulo|angulos|vertice|grados? sexagesimal|agudo|recto|obtuso|llano/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAngulos);
-  const isEcuacionesQuery = /ecuacion|ecuaciones|incognita|despejar|\bx\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcuaciones);
-  const isPorcentajesQuery = /porcentaje|porcentajes|descuento|recargo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPorcentajes);
-  const isEnterosQuery = /entero|enteros|regla de signos|signos|numeros negativos|negativo|positivo/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEnteros);
-  const isFraccionesQuery = /fraccion|fracciones|numerador|denominador/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistFracciones);
-  const isPerimetroAreaQuery = /perimetro|area|superficie/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPerimetroArea);
-  const isAcentuacionQuery = /acentuaci|aguda|grave|esdrujula|tilde/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAcentuacion);
-  const isNotaFormalQuery = /nota formal|destinatario|carta/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistNotaFormal);
-  const isCelulaQuery = /celula|procariota|eucariota/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistCelula);
-  const isEcosistemasQuery = /ecosistema|cadena trofica|biotico|abiotico/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcosistema);
+  const isIaQuery = /\binteligencia artificial\b|\bia\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistIa);
+  const isHwSwQuery = /\bhardware\b|\bsoftware\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistHwSw);
+  const isPhishingQuery = /\bphishing\b|\bestafa\b|\bseguridad digital\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPhishing);
+  const isSeresVivosQuery = /\bseres? vivos?\b|\borganismo\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistSeresVivos);
+  const isAngulosQuery = /\bangulo\b|\bangulos\b|\bvertice\b|grados? sexagesimal|\bagudo\b|\brecto\b|\bobtuso\b|\bllano\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAngulos);
+  const isEcuacionesQuery = /\becuacion\b|\becuaciones\b|\bincognita\b|\bdespejar\b|\bx\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcuaciones);
+  const isPorcentajesQuery = /\bporcentaje\b|\bporcentajes\b|\bdescuento\b|\brecargo\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPorcentajes);
+  const isEnterosQuery = /\bentero\b|\benteros\b|regla de signos|\bsignos\b|numeros negativos|\bnegativo\b|\bnegativos\b|\bpositivo\b|\bpositivos\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEnteros);
+  const isFraccionesQuery = /\bfraccion\b|\bfracciones\b|\bnumerador\b|\bdenominador\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistFracciones);
+  const isPerimetroAreaQuery = /\bperimetro\b|\barea\b|\bsuperficie\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistPerimetroArea);
+  const isAcentuacionQuery = /\bacentuaci|\baguda\b|\bgrave\b|\besdrujula\b|\btilde\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistAcentuacion);
+  const isNotaFormalQuery = /\bnota formal\b|\bdestinatario\b|\bcarta\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistNotaFormal);
+  const isComprensionLectoraQuery = /\bcomprension\b|\blectora\b|\bexpositivo\b|\bargumentativo\b|\btexto\b|\btextos\b|\bestrategias\b/i.test(normQuery);
+  const isCelulaQuery = /\bcelula\b|\bprocariota\b|\beucariota\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistCelula);
+  const isEcosistemasQuery = /\becosistema\b|\becosistemas\b|cadena trofica|\bbiotico\b|\babiotico\b/i.test(normQuery) || ((isSimplifyReq || isExerciseReq) && isHistEcosistema);
 
   if (isGreeting && !isNticx && !isMath && !isLengua && !isCsNat && !directMatricula) {
     categoryLabel = 'Institucional';
@@ -534,110 +535,11 @@ La materia se enfoca en el cuidado de la salud personal y el respeto por nuestro
 - 🌐 **EDI - Plataformas Digitales (Módulos 1 y 2):** Equipo Docente de EDI
 
 Podés consultarme sobre el programa de cualquiera de estas materias o pedirme explicaciones sencillas sobre sus contenidos.`;
-  } else if (isAngulosQuery) {
-    categoryLabel = 'Matemáticas';
-    sourceTitle = 'Prof. Zaneta Sebastián';
-    if (isSimplifyReq) {
-      responseText = `¡Hola! Te explico qué son los **ángulos** con una imagen súper cotidiana: 😊
-
-Imaginate las dos agujas de un reloj o una tijera que vas abriendo:
-- El **punto de unión** donde se cruzan las dos líneas se llama **vértice**.
-- La **separación o abertura** entre las dos líneas es el **ángulo**, y se mide en **grados (°)** con un transportador.
-
-📐 **Los 4 tipos de ángulos que vemos todos los días:**
-1. **Ángulo Recto (90°):** Es como una "L" perfecta, la esquina de una hoja, de una puerta o de una mesa.
-2. **Ángulo Agudo (menos de 90°):** Es más cerrado, como una porción fina de pizza o la tijera apenas abierta.
-3. **Ángulo Obtuso (más de 90° pero menos de 180°):** Es más abierto que la "L", como un abanico bien desplegado.
-4. **Ángulo Llano (180°):** Es una línea recta horizontal abierta por completo.
-
-En Matemáticas (Prof. Zaneta Sebastián) aprendemos a medirlos y reconocerlos en planos de construcción y objetos diarios. ¿Querés que hagamos un ejercicio para identificar alguno?`;
-    } else {
-      responseText = `¡Hola! Te cuento de forma bien simple y directa qué son los **ángulos**:
-
-Un **ángulo** es la **abertura** que se forma entre dos líneas rectas (llamadas lados) que se unen en un mismo punto central (llamado **vértice**). Se mide en **grados (°)** utilizando el transportador.
-
-📐 **Los ángulos principales que estudiamos en la escuela:**
-- **Recto (90°):** Forma una esquina cuadrada perfecta (como la esquina de una mesa, de una puerta o las agujas del reloj a las 3:00).
-- **Agudo (menos de 90°):** Es más cerrado que el ángulo recto (por ejemplo, 30° o 45°).
-- **Obtuso (más de 90° y menos de 180°):** Es más abierto que la esquina recta (por ejemplo, 120°).
-- **Llano (180°):** Las dos líneas forman una sola recta continua.
-
-En Matemáticas con el **Prof. Zaneta Sebastián** aplicamos los ángulos a la geometría práctica y a la lectura de figuras y planos de trabajo.
-
-¿Te gustaría que hagamos un breve ejercicio para ponerlo en práctica?`;
-    }
-  } else if (isEcuacionesQuery) {
-    categoryLabel = 'Matemáticas';
-    sourceTitle = 'Prof. Zaneta Sebastián';
-    if (isSimplifyReq) {
-      responseText = `¡Hola! Pensá en una **ecuación** como una balanza de dos platos que tiene que mantenerse en equilibrio:
-
-En un plato tenés un paquete cerrado misterioso (la incógnita \`x\`) más una pesa conocida, y en el otro plato tenés el peso total.
-Para saber cuánto pesa el paquete misterioso, solo sacás la pesa conocida de ambos lados.
-
-**Ejemplo cotidiano:**
-Si compraste un café y una medialuna de $1.000, y pagaste $3.000 en total (\`x + 1.000 = 3.000\`), al total le restás los $1.000 de la medialuna: ¡el café costó $2.000 (\`x = 2.000\`)!
-
-Despejar \`x\` es simplemente descubrir el número escondido haciendo la operación contraria. ¿Querés que probemos con otra cuenta?`;
-    } else {
-      responseText = `¡Hola! Te cuento de forma muy clara qué es una **ecuación**:
-
-Una **ecuación** es una **igualdad matemática** en la que hay un valor desconocido que queremos averiguar, llamado **incógnita** (que solemos representar con la letra **x**).
-
-💡 **Cómo se resuelve (despejar la incógnita):**
-La regla de oro es pasar los números al otro lado del signo igual haciendo la operación contraria:
-- Lo que está **sumando**, pasa **restando** (y viceversa).
-- Lo que está **multiplicando**, pasa **dividiendo** (y viceversa).
-
-**Ejemplo:**
-\`2x + 10 = 50\`
-1. Pasamos el 10 restando: \`2x = 50 - 10\` → \`2x = 40\`
-2. Pasamos el 2 dividiendo: \`x = 40 / 2\` → \`x = 20\`
-
-En Matemáticas con el **Prof. Zaneta Sebastián** usamos las ecuaciones para resolver problemas reales de presupuestos y compras. ¿Te gustaría intentar un ejercicio?`;
-    }
-  } else if (isEnterosQuery) {
-    categoryLabel = 'Matemáticas';
-    sourceTitle = 'Prof. Zaneta Sebastián';
-    responseText = `¡Hola! Los **números enteros** son el conjunto que incluye a los números positivos (+1, +2, +3...), al cero (0) y a los **números negativos** (-1, -2, -3...).
-
-💡 **¿Para qué sirven en la vida real?**
-- **Temperaturas bajo cero:** En el invierno patagónico, 5 grados bajo cero se escribe \`-5°C\`.
-- **Dinero y deudas:** Si tenés dinero a favor en el bolsillo es positivo (\`+$1.000\`); si tenés una deuda es negativo (\`-$1.000\`).
-- **Nivel del mar o pisos:** La planta baja es 0, los pisos hacia arriba son positivos (+1, +2) y los subsuelos son negativos (-1, -2).
-
-➕➖ **Regla de los signos para multiplicar y dividir:**
-- Signos iguales dan positivo: \`+ · + = +\` y \`- · - = +\`
-- Signos distintos dan negativo: \`+ · - = -\` y \`- · + = -\`
-
-¿Querés que hagamos una cuenta combinada sencilla para ponerlo en práctica?`;
-  } else if (isPorcentajesQuery) {
-    categoryLabel = 'Matemáticas';
-    sourceTitle = 'Prof. Zaneta Sebastián';
-    responseText = `¡Hola! Un **porcentaje (%)** representa una parte de cada 100 unidades de algo.
-
-💡 **Cómo calcularlo de forma rápida para tus compras:**
-- **El 10%:** Solo corrés la coma un lugar hacia la izquierda (el 10% de $15.000 es $1.500).
-- **El 50%:** Es exactamente la mitad de un valor (el 50% de $8.000 es $4.000).
-- **Cualquier porcentaje:** Multiplicás el monto por el porcentaje y lo dividís por 100.
-  *Ejemplo:* El 15% de descuento sobre $12.000 es \`(12.000 × 15) / 100 = $1.800\`.
-
-En Matemáticas (Prof. Zaneta Sebastián) aprendemos a calcular descuentos, recargos y entender los intereses en recibos y facturas. ¿Querés que calculemos un descuento juntos?`;
-  } else if (isPerimetroAreaQuery) {
-    categoryLabel = 'Matemáticas';
-    sourceTitle = 'Prof. Zaneta Sebastián';
-    responseText = `¡Hola! Te explico la diferencia entre **perímetro** y **área** de forma súper visual:
-
-- 📏 **Perímetro (el borde):** Es la longitud de todo el contorno de una figura. Se calcula sumando todos sus lados.
-  *Ejemplo práctico:* Los metros de alambre que necesitás para alambrar un terreno, o los metros de zócalo para una habitación.
-- 🔲 **Área o Superficie (el interior):** Es la cantidad de espacio que ocupa la figura por dentro. En un rectángulo se calcula multiplicando \`base × altura\`.
-  *Ejemplo práctico:* Los metros cuadrados de baldosas para cubrir el piso, o los litros de pintura para una pared.
-
-¿Querés que calculemos el perímetro o el área de una habitación de tu casa como ejemplo?`;
-  } else if (isAcentuacionQuery) {
+  } else if (subject === 'lengua' || isComprensionLectoraQuery || isAcentuacionQuery || isNotaFormalQuery || (isLengua && !isMath && !isNticx && !isCsNat)) {
     categoryLabel = 'Lengua';
     sourceTitle = 'Prof. Evans Erika';
-    responseText = `¡Hola! En Lengua con la **Prof. Evans Erika** aprendemos esta regla práctica infalible para saber cuándo llevan tilde las palabras:
+    if (isAcentuacionQuery) {
+      responseText = `¡Hola! En Lengua con la **Prof. Evans Erika** aprendemos esta regla práctica infalible para saber cuándo llevan tilde las palabras:
 
 1. **Agudas (fuerza en la última sílaba):**
    Llevan tilde **únicamente si terminan en N, S o Vocal**.
@@ -652,10 +554,8 @@ En Matemáticas (Prof. Zaneta Sebastián) aprendemos a calcular descuentos, reca
    *Ejemplos:* **má**-qui-na, **mú**-si-ca, ma-te-**má**-ti-ca.
 
 ¿Querés que clasifiquemos alguna palabra que te genere dudas?`;
-  } else if (isNotaFormalQuery) {
-    categoryLabel = 'Lengua';
-    sourceTitle = 'Prof. Evans Erika';
-    responseText = `¡Hola! Una **Nota Formal** es el documento que usamos para solicitar permisos, justificar inasistencias o pedir certificados en el trabajo o en la escuela.
+    } else if (isNotaFormalQuery) {
+      responseText = `¡Hola! Una **Nota Formal** es el documento que usamos para solicitar permisos, justificar inasistencias o pedir certificados en el trabajo o en la escuela.
 
 📝 **Estructura oficial de 5 partes que aprendemos con la Prof. Evans Erika:**
 1. **Lugar y Fecha:** Arriba a la derecha (ej: *Trelew, 15 de marzo de 2027*).
@@ -666,42 +566,102 @@ En Matemáticas (Prof. Zaneta Sebastián) aprendemos a calcular descuentos, reca
 5. **Firma, aclaración y DNI:** Al pie a la derecha.
 
 ¿Querés que redactemos juntos el borrador de una nota para tu trabajo o para la escuela?`;
-  } else if (isMath) {
-    categoryLabel = 'Matemáticas';
-    sourceTitle = 'Prof. Zaneta Sebastián';
-    if (/programa|contenidos|materias|que modulo|temas del ano/i.test(normQuery)) {
-      responseText = `¡Hola! En la Escuela N° 2702 EMAL, el **Prof. Zaneta Sebastián** organiza los contenidos de **Matemáticas** en dos módulos prácticos:
-
-- **Módulo 1:** Números enteros (operaciones combinadas y regla de signos), números racionales (fracciones y porcentajes cotidianos), ecuaciones sencillas de primer grado (\`2x + 10 = 50\`) y geometría (perímetros y áreas).
-- **Módulo 2:** Figuras y cuerpos geométricos, sistema sexagesimal (ángulos y tiempo), ejes cartesianos y estadística básica (lectura de gráficos y tablas de datos).
-
-¿Te gustaría que veamos alguno de estos temas puntuales o que resolvamos un ejercicio juntos?`;
     } else if (isSimplifyReq) {
-      responseText = `¡Hola! Te explico las matemáticas que vemos en EMAL con un ejemplo simple del día a día:
+      responseText = `¡Hola! En **Lengua** (Prof. Evans Erika) vemos cosas súper útiles para el trabajo y la vida diaria:
 
-Pensá en una **ecuación** (\`2x + 10 = 50\`) como una balanza en equilibrio o la cuenta del almacén:
-- Sabés que compraste 2 paquetes de galletitas iguales (\`2x\`) y un paquete de fideos que costó $10.
-- Si en total pagaste $50, para saber cuánto costó cada paquete de galletitas solo tenés que restarle los $10 al total ($40) y dividirlo por 2. ¡Cada paquete costó $20 (\`x = 20\`)!
+- **Comprensión lectora simple:**
+  * Un **texto expositivo** te explica un tema sin dar opinión (como el manual de un electrodoméstico o la circular de la escuela).
+  * Un **texto argumentativo** intenta convencerte de una idea dando razones (como la carta de un vecino o una nota de opinión).
+- **Acentuación sin errores:**
+  * Palabras agudas (fuerza al final): llevan tilde si terminan en N, S o Vocal (*canción*, *papá*).
+  * Palabras graves (fuerza al medio): llevan tilde si NO terminan en N, S ni vocal (*árbol*, *fácil*).
+  * Palabras esdrújulas (fuerza antes): ¡llevan tilde siempre! (*médico*, *música*).
 
-De la misma manera trabajamos con **porcentajes**: calcular un 10% de descuento es simplemente correr la coma un lugar o dividir por 10.
-
-El **Prof. Zaneta Sebastián** siempre enseña la matemática conectada con la vida real y el bolsillo de cada familia. ¿Querés que veamos otro ejemplo?`;
+¿Querés que practiquemos con algún texto o ejercicio?`;
     } else {
-      responseText = `¡Hola! En **Matemáticas** con el **Prof. Zaneta Sebastián** vemos temas prácticos para la vida diaria y laboral, como ecuaciones de primer grado, porcentajes y descuentos comerciales, números enteros y geometría (ángulos, perímetros y áreas).
+      responseText = `¡Hola! En **Lengua y Literatura** (Ciclo de Formación Básica, con la **Prof. Evans Erika**), abordamos la comunicación y la lectura comprensiva:
 
-¿Qué tema específico te gustaría repasar hoy o sobre cuál querés que hagamos un ejercicio sencillo juntos?`;
+📚 **Estrategias de Comprensión Lectora y Tipos de Texto:**
+1. **Comprensión Lectora:** Técnicas para analizar textos reales, identificar la idea principal, inferir significados y realizar resúmenes analíticos.
+2. **Tipos de Texto:**
+   - **Expositivo / Explicativo:** Presenta información clara y objetiva sobre un tema (manuales, artículos informativos, circulares).
+   - **Argumentativo:** Expresa una postura u opinión fundamentada con argumentos y conclusiones (notas de opinión, ensayos).
+   - **Narrativo:** Relata hechos reales o ficcionales en una secuencia temporal.
+3. **Herramientas de Redacción:** Uso de conectores textuales, estructuración de notas formales y reglas infalibles de acentuación.
+
+¿Te gustaría que revisemos ejemplos concretos de textos expositivos y argumentativos, o que hagamos un ejercicio sobre este tema?`;
     }
-  } else if (isNticx) {
+  } else if (subject === 'nuevas_tecnologias' || isIaQuery || isHwSwQuery || isPhishingQuery || (isNticx && !isMath && !isCsNat)) {
     categoryLabel = 'Nuevas Tecnologías';
     sourceTitle = 'Prof. Roa Nicolás';
-    if (isSimplifyReq) {
-      responseText = `¡Hola! Te resumo **Nuevas Tecnologías** (Prof. Roa Nicolás) en tres ideas bien prácticas:
+    if (isIaQuery) {
+      if (isSimplifyReq) {
+        responseText = `¡Hola! Claro que sí, te lo explico de forma súper simple y con un ejemplo de todos los días: 😊
 
-1. **Tu celu o PC (Hardware y Software):** Aprendés a usar el teclado, la pantalla y los programas de oficina para armar una nota de trabajo, una planilla de gastos o un currículum prolijo.
-2. **Tu información segura en la nube:** Usamos Google Drive institucional para que tus fotos y apuntes queden guardados en Internet sin llenarte la memoria del celular, y aprendés a no caer en estafas por WhatsApp (Phishing).
-3. **Inteligencia Artificial real (EMALBOT):** ¡La creamos y probamos en la propia escuela! Es como tener un compañero que te ayuda a estudiar y buscar información al instante.
+Pensá en la **Inteligencia Artificial (IA)** como un **compañero de estudio incansable**:
 
-¿Sobre cuál de estos tres puntos te gustaría que charlemos un ratito más?`;
+Imaginate que tenés que buscar un dato en una biblioteca gigante con 500 libros de apuntes. Si tuvieras que buscarlo vos solo, tardarías días leyendo página por página.
+
+En cambio, un asistente con **Inteligencia Artificial** (como **EMALBOT**) puede leer todas esas páginas en un solo segundo, encontrar el párrafo exacto que necesitás y explicártelo con palabras claras, amables y en tu propio idioma.
+
+💡 **El orgullo de nuestra escuela:**
+En la **Escuela N° 2702 EMAL**, en la materia **Nuevas Tecnologías** (Módulo 2 con el **Prof. Roa Nicolás**), ¡los propios estudiantes no solo usamos la IA, sino que formamos parte de su desarrollo! Aprendemos cómo conectar la inteligencia artificial con las carpetas de Google Drive de la escuela para que este asistente responda a las dudas de toda la comunidad.
+
+¿Se entendió bien la idea o querés que lo veamos con otro ejemplo de la vida diaria?`;
+      } else {
+        responseText = `¡Hola! Qué excelente pregunta. Te cuento con mucho gusto y de forma bien clara:
+
+La **Inteligencia Artificial (IA)** es una rama de la informática que permite a las computadoras procesar información, aprender de ejemplos y ayudarnos a realizar tareas que antes solo hacíamos las personas (como comprender textos, responder consultas, resumir apuntes o traducir idiomas).
+
+💡 **¿Cómo la vivimos en la Escuela N° 2702 EMAL?**
+En nuestra escuela, en la materia **Nuevas Tecnologías** (Módulo 2, a cargo del **Prof. Roa Nicolás**), la IA no es una teoría lejana de película, ¡es una práctica real de los estudiantes!
+- **Desarrollo de EMALBOT:** Los propios estudiantes participaron activamente en la creación, prueba y ajuste de este asistente virtual.
+- **Arquitectura RAG:** Aprendemos cómo la IA se conecta con las carpetas de Google Drive oficiales de la institución para consultar documentos reales y brindar respuestas seguras y precisas.
+- **Formación con futuro:** Buscamos que cada estudiante de EMAL adquiera habilidades digitales sólidas para el trabajo, el estudio y la vida cotidiana.
+
+¿Te gustaría que te cuente un ejemplo de cómo funciona en el día a día o que te proponga un ejercicio para practicar?`;
+      }
+    } else if (isHwSwQuery) {
+      if (isSimplifyReq) {
+        responseText = `¡Hola! Te lo explico con la regla más fácil del mundo:
+
+- 🖥️ **Hardware:** Es todo lo que podés **tocar físicamente** con las manos (el celular, la pantalla, el teclado, el chip interno o el cargador).
+- 📱 **Software:** Es lo que **no se puede tocar**, pero hace que el equipo funcione (WhatsApp, Facebook, Google Drive, los juegos o el sistema operativo).
+
+**Analogía simple:** Pensá en un libro: las hojas de papel y la tinta son el *hardware*, y el cuento o la historia escrita en las hojas es el *software*. ¡Uno no sirve sin el otro!
+
+En Nuevas Tecnologías (Módulo 1 con el Prof. Roa Nicolás) aprendemos a cuidar ambos para trabajar tranquilos. 😊`;
+      } else {
+        responseText = `¡Hola! Te cuento con mucho gusto la diferencia entre ambos conceptos:
+
+En la materia **Nuevas Tecnologías** (Módulo 1, Prof. Roa Nicolás), trabajamos los dos componentes fundamentales de cualquier computadora o celular:
+
+1. **Hardware (la parte física):**
+   Es todo lo tangible que podemos ver y tocar. Se divide en:
+   - *Unidad Central (CPU y memoria RAM)*: El cerebro del equipo.
+   - *Periféricos de Entrada*: Teclado, mouse, micrófono, cámara.
+   - *Periféricos de Salida*: Pantalla, parlantes, impresora.
+   - *Almacenamiento*: Disco rígido, memorias pendrive.
+
+2. **Software (la parte lógica):**
+   Son los programas e instrucciones que le dicen al hardware qué hacer:
+   - *Sistemas Operativos*: Android en celulares, Windows o Linux en PC.
+   - *Aplicaciones de Ofimática*: Procesadores de texto, planillas de cálculo y presentaciones.
+   - *Nube y Navegadores*: Google Drive institucional y navegadores web.
+
+¿Te gustaría que hagamos un breve ejercicio para identificar hardware y software de tu celular?`;
+      }
+    } else if (isPhishingQuery) {
+      responseText = `¡Hola! Este es un tema súper importante para cuidar tu seguridad y la de tu familia:
+
+El **Phishing** es una técnica de engaño donde delincuentes digitales se hacen pasar por personas o entidades de confianza (como tu banco, Mercado Pago, Correo Argentino o la propia escuela) mediante mensajes de WhatsApp, correos o enlaces falsos, con el objetivo de robarte contraseñas o dinero.
+
+🛡️ **Consejos clave que enseñamos en EMAL (Prof. Roa Nicolás):**
+1. **Nunca compartas códigos por SMS ni contraseñas:** Ninguna institución te va a pedir tu clave por teléfono o mensaje.
+2. **Revisá los enlaces con atención:** Si te llega un link raro o sospechoso, no hagas clic.
+3. **Contraseñas seguras:** Usá combinaciones de letras, números y símbolos, y no uses la misma para todo.
+
+¡Cuidar nuestra identidad digital es un derecho y una herramienta fundamental que aprendemos en clase!`;
     } else {
       responseText = `¡Hola! En la materia **Nuevas Tecnologías** (Ciclo Básico, con el **Prof. Roa Nicolás**), trabajamos herramientas digitales esenciales para el trabajo y el estudio:
 
@@ -710,27 +670,103 @@ El **Prof. Zaneta Sebastián** siempre enseña la matemática conectada con la v
 
 Es una de las materias más participativas del secundario de adultos. ¿Qué tema te interesa conocer más a fondo?`;
     }
-  } else if (isLengua) {
-    categoryLabel = 'Lengua';
-    sourceTitle = 'Prof. Evans Erika';
-    if (isSimplifyReq) {
-      responseText = `¡Hola! En **Lengua** (Prof. Evans Erika) vemos cosas súper útiles para el trabajo y la vida diaria:
+  } else if (subject === 'matematicas' || isAngulosQuery || isEcuacionesQuery || isEnterosQuery || isPorcentajesQuery || isPerimetroAreaQuery || (isMath && !isLengua && !isNticx && !isCsNat)) {
+    categoryLabel = 'Matemáticas';
+    sourceTitle = 'Prof. Zaneta Sebastián';
+    if (isAngulosQuery) {
+      if (isSimplifyReq) {
+        responseText = `¡Hola! Te explico qué son los **ángulos** con una imagen súper cotidiana: 😊
 
-- **Para que nunca dudes de una tilde:**
-  * Si la palabra suena con fuerza al final y termina en N, S o Vocal, lleva tilde (como *canción* o *papá*).
-  * Si suena con fuerza en el medio y NO termina en N, S ni vocal, lleva tilde (como *árbol* o *fácil*).
-  * Si suena con fuerza antes, ¡siempre lleva tilde! (como *médico* o *música*).
-- **Para hacer trámites formales:**
-  Aprendemos a escribir una **Nota Formal** para pedir permisos en el trabajo o certificados en la escuela con encabezado claro, saludo respetuoso y firma.
+Imaginate las dos agujas de un reloj o una tijera que vas abriendo:
+- El **punto de unión** donde se cruzan las dos líneas se llama **vértice**.
+- La **separación o abertura** entre las dos líneas es el **ángulo**, y se mide en **grados (°)** con un transportador.
 
-¿Querés que practiquemos con alguna palabra o que armemos el borrador de una nota?`;
+📐 **Los 4 tipos de ángulos que vemos todos los días:**
+1. **Ángulo Recto (90°):** Es como una "L" perfecta, la esquina de una hoja, de una puerta o de una mesa.
+2. **Ángulo Agudo (menos de 90°):** Es más cerrado, como una porción fina de pizza o la tijera apenas abierta.
+3. **Ángulo Obtuso (más de 90° pero menos de 180°):** Es más abierto que la "L", como un abanico bien desplegado.
+4. **Ángulo Llano (180°):** Es una línea recta horizontal abierta por completo.
+
+En Matemáticas (Prof. Zaneta Sebastián) aprendemos a medirlos y reconocerlos en planos de construcción y objetos diarios. ¿Querés que hagamos un ejercicio para identificar alguno?`;
+      } else {
+        responseText = `¡Hola! Te cuento de forma bien simple y directa qué son los **ángulos**:
+
+Un **ángulo** es la **abertura** que se forma entre dos líneas rectas (llamadas lados) que se unen en un mismo punto central (llamado **vértice**). Se mide en **grados (°)** utilizando el transportador.
+
+📐 **Los ángulos principales que estudiamos en la escuela:**
+- **Recto (90°):** Forma una esquina cuadrada perfecta (como la esquina de una mesa, de una puerta o las agujas del reloj a las 3:00).
+- **Agudo (menos de 90°):** Es más cerrado que el ángulo recto (por ejemplo, 30° o 45°).
+- **Obtuso (más de 90° y menos de 180°):** Es más abierto que la esquina recta (por ejemplo, 120°).
+- **Llano (180°):** Las dos líneas forman una sola recta continua.
+
+En Matemáticas con el **Prof. Zaneta Sebastián** aplicamos los ángulos a la geometría práctica y a la lectura de figuras y planos de trabajo.
+
+¿Te gustaría que hagamos un breve ejercicio para ponerlo en práctica?`;
+      }
+    } else if (isEcuacionesQuery) {
+      if (isSimplifyReq) {
+        responseText = `¡Hola! Pensá en una **ecuación** como una balanza de dos platos que tiene que mantenerse en equilibrio:
+
+En un plato tenés un paquete cerrado misterioso (la incógnita \`x\`) más una pesa conocida, y en el otro plato tenés el peso total.
+Para saber cuánto pesa el paquete misterioso, solo sacás la pesa conocida de ambos lados.
+
+**Ejemplo cotidiano:**
+Si compraste un café y una medialuna de $1.000, y pagaste $3.000 en total (\`x + 1.000 = 3.000\`), al total le restás los $1.000 de la medialuna: ¡el café costó $2.000 (\`x = 2.000\`)!
+
+Despejar \`x\` es simplemente descubrir el número escondido haciendo la operación contraria. ¿Querés que probemos con otra cuenta?`;
+      } else {
+        responseText = `¡Hola! Te cuento de forma muy clara qué es una **ecuación**:
+
+Una **ecuación** es una **igualdad matemática** en la que hay un valor desconocido que queremos averiguar, llamado **incógnita** (que solemos representar con la letra **x**).
+
+💡 **Cómo se resuelve (despejar la incógnita):**
+La regla de oro es pasar los números al otro lado del signo igual haciendo la operación contraria:
+- Lo que está **sumando**, pasa **restando** (y viceversa).
+- Lo que está **multiplicando**, pasa **dividiendo** (y viceversa).
+
+**Ejemplo:**
+\`2x + 10 = 50\`
+1. Pasamos el 10 restando: \`2x = 50 - 10\` → \`2x = 40\`
+2. Pasamos el 2 dividiendo: \`x = 40 / 2\` → \`x = 20\`
+
+En Matemáticas con el **Prof. Zaneta Sebastián** usamos las ecuaciones para resolver problemas reales de presupuestos y compras. ¿Te gustaría intentar un ejercicio?`;
+      }
+    } else if (isEnterosQuery) {
+      responseText = `¡Hola! Los **números enteros** son el conjunto que incluye a los números positivos (+1, +2, +3...), al cero (0) y a los **números negativos** (-1, -2, -3...).
+
+💡 **¿Para qué sirven en la vida real?**
+- **Temperaturas bajo cero:** En el invierno patagónico, 5 grados bajo cero se escribe \`-5°C\`.
+- **Dinero y deudas:** Si tenés dinero a favor en el bolsillo es positivo (\`+$1.000\`); si tenés una deuda es negativo (\`-$1.000\`).
+- **Nivel del mar o pisos:** La planta baja es 0, los pisos hacia arriba son positivos (+1, +2) y los subsuelos son negativos (-1, -2).
+
+➕➖ **Regla de los signos para multiplicar y dividir:**
+- Signos iguales dan positivo: \`+ · + = +\` y \`- · - = +\`
+- Signos distintos dan negativo: \`+ · - = -\` y \`- · + = -\`
+
+¿Querés que hagamos una cuenta combinada sencilla para ponerlo en práctica?`;
+    } else if (isPorcentajesQuery) {
+      responseText = `¡Hola! Un **porcentaje (%)** representa una parte de cada 100 unidades de algo.
+
+💡 **Cómo calcularlo de forma rápida para tus compras:**
+- **El 10%:** Solo corrés la coma un lugar hacia la izquierda (el 10% de $15.000 es $1.500).
+- **El 50%:** Es exactamente la mitad de un valor (el 50% de $8.000 es $4.000).
+- **Cualquier porcentaje:** Multiplicás el monto por el porcentaje y lo dividís por 100.
+  *Ejemplo:* El 15% de descuento sobre $12.000 es \`(12.000 × 15) / 100 = $1.800\`.
+
+En Matemáticas (Prof. Zaneta Sebastián) aprendemos a calcular descuentos, recargos y entender los intereses en recibos y facturas. ¿Querés que calculemos un descuento juntos?`;
+    } else if (isPerimetroAreaQuery) {
+      responseText = `¡Hola! Te explico la diferencia entre **perímetro** y **área** de forma súper visual:
+
+- 📏 **Perímetro (el borde):** Es la longitud de todo el contorno de una figura. Se calcula sumando todos sus lados.
+  *Ejemplo práctico:* Los metros de alambre que necesitás para alambrar un terreno, o los metros de zócalo para una habitación.
+- 🔲 **Área o Superficie (el interior):** Es la cantidad de espacio que ocupa la figura por dentro. En un rectángulo se calcula multiplicando \`base × altura\`.
+  *Ejemplo práctico:* Los metros cuadrados de baldosas para cubrir el piso, o los litros de pintura para una pared.
+
+¿Querés que calculemos el perímetro o el área de una habitación de tu casa como ejemplo?`;
     } else {
-      responseText = `¡Hola! En **Lengua y Literatura** (Ciclo Básico, con la **Prof. Evans Erika**), trabajamos la palabra como herramienta de expresión y ejercicio de derechos:
+      responseText = `¡Hola! En **Matemáticas** con el **Prof. Zaneta Sebastián** vemos temas prácticos para la vida diaria y laboral, como ecuaciones de primer grado, porcentajes y descuentos comerciales, números enteros y geometría (ángulos, perímetros y áreas).
 
-- **Módulo 1:** Comprensión lectora de textos reales, redacción de notas formales con estructura oficial, reglas de acentuación (agudas, graves, esdrújulas) y lectura de literatura latinoamericana con mirada social.
-- **Módulo 2:** Análisis crítico de medios y publicidad, detección de discursos discriminatorios, diversidad de género y revalorización de la cultura mapuche y la identidad regional.
-
-¿Te gustaría que revisemos algún tema de acentuación o redacción formal?`;
+¿Qué tema específico te gustaría repasar hoy o sobre cuál querés que hagamos un ejercicio sencillo juntos?`;
     }
   } else if (isCsNat) {
     categoryLabel = 'Cs. Naturales';
